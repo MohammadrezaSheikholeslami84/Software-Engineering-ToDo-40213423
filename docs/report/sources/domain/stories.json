@@ -1,0 +1,946 @@
+[
+  {
+    "id": "01",
+    "title": "Register",
+    "role": "Guest",
+    "steps": [
+      [
+        "Guest",
+        "enters",
+        "New username and password",
+        "System"
+      ],
+      [
+        "System",
+        "creates",
+        "Account with hashed password",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "New account identifier",
+        "Guest"
+      ]
+    ]
+  },
+  {
+    "id": "01a",
+    "title": "Reject missing credentials",
+    "role": "Guest",
+    "steps": [
+      [
+        "Guest",
+        "enters",
+        "Incomplete registration details",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Required-field message; no account",
+        "Guest"
+      ]
+    ]
+  },
+  {
+    "id": "01b",
+    "title": "Reject short password",
+    "role": "Guest",
+    "steps": [
+      [
+        "Guest",
+        "enters",
+        "Username and password under 8 characters",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Minimum-length message; no account",
+        "Guest"
+      ]
+    ]
+  },
+  {
+    "id": "01c",
+    "title": "Reject normalized duplicate",
+    "role": "Guest",
+    "steps": [
+      [
+        "Guest",
+        "enters",
+        "Username matching an existing normalized name",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Duplicate username message; no account",
+        "Guest"
+      ]
+    ]
+  },
+  {
+    "id": "02",
+    "title": "Log in",
+    "role": "Guest",
+    "steps": [
+      [
+        "Guest",
+        "enters",
+        "Account credentials",
+        "System"
+      ],
+      [
+        "System",
+        "verifies",
+        "Stored account credentials",
+        null
+      ],
+      [
+        "System",
+        "opens",
+        "Authenticated session",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "Signed-in menu",
+        "Guest"
+      ]
+    ]
+  },
+  {
+    "id": "02a",
+    "title": "Reject invalid login",
+    "role": "Guest",
+    "steps": [
+      [
+        "Guest",
+        "enters",
+        "Incorrect account credentials",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Invalid credentials; remains guest",
+        "Guest"
+      ]
+    ]
+  },
+  {
+    "id": "03",
+    "title": "Log out",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "chooses",
+        "Sign-out option",
+        "System"
+      ],
+      [
+        "System",
+        "closes",
+        "Authenticated session",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "Guest menu; account data retained",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "03a",
+    "title": "Reject protected operation as guest",
+    "role": "Guest",
+    "steps": [
+      [
+        "Guest",
+        "chooses",
+        "Protected list or task operation",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Sign-in required; data unchanged",
+        "Guest"
+      ]
+    ]
+  },
+  {
+    "id": "04",
+    "title": "Create list",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "enters",
+        "New list name",
+        "System"
+      ],
+      [
+        "System",
+        "creates",
+        "Owned list",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "New list identifier",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "04a",
+    "title": "Reject invalid list name",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "enters",
+        "Empty or overlong list name",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "List name length message; no list created",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "04b",
+    "title": "Reject duplicate list name",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "enters",
+        "Name already used by this user",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Duplicate list name message; no list created",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "05",
+    "title": "View lists",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "opens",
+        "My lists option",
+        "System"
+      ],
+      [
+        "System",
+        "collects",
+        "Owned lists and pending counts",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "List identifiers, names and counts (including zero)",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "05a",
+    "title": "View no lists",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "opens",
+        "My lists option",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "No lists message",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "06",
+    "title": "Delete empty list",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Empty owned list identifier",
+        "System"
+      ],
+      [
+        "System",
+        "removes",
+        "Empty list",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "List deletion confirmation",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "06a",
+    "title": "Reject list with tasks",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Identifier of list containing any task",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "List not empty; list retained",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "06b",
+    "title": "Reject unavailable list identifier (shared)",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Unavailable list identifier",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Not found; list data unchanged",
+        "User"
+      ]
+    ],
+    "annotation": "Missing and foreign list identifiers are indistinguishable; applies to US06–08."
+  },
+  {
+    "id": "06c",
+    "title": "Reject unavailable task identifier (shared)",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Unavailable task identifier",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Not found; task data unchanged",
+        "User"
+      ]
+    ],
+    "annotation": "Missing and foreign task identifiers are indistinguishable; applies to US09–11."
+  },
+  {
+    "id": "07",
+    "title": "Add task",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Owned list identifier",
+        "System"
+      ],
+      [
+        "User",
+        "enters",
+        "Title, priority and valid deadline",
+        "System"
+      ],
+      [
+        "System",
+        "creates",
+        "Pending task with unique identifier",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "New task identifier",
+        "User"
+      ]
+    ],
+    "annotation": "Duplicate titles in a list are allowed; task identifiers remain unique."
+  },
+  {
+    "id": "07a",
+    "title": "Reject invalid title",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Owned list identifier",
+        "System"
+      ],
+      [
+        "User",
+        "enters",
+        "Blank or overlong title; other values valid",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Title validation message; no task created",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "07b",
+    "title": "Reject invalid priority",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Owned list identifier",
+        "System"
+      ],
+      [
+        "User",
+        "enters",
+        "Title and invalid priority",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Priority validation message; no task created",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "07c",
+    "title": "Reject invalid Gregorian date",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Owned list identifier",
+        "System"
+      ],
+      [
+        "User",
+        "enters",
+        "Title, priority and impossible calendar date",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Date format message; no task created",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "07d",
+    "title": "Reject past deadline",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Owned list identifier",
+        "System"
+      ],
+      [
+        "User",
+        "enters",
+        "Title, priority and deadline before today",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Past-deadline message; no task created",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "07e",
+    "title": "Add task without deadline",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Owned list identifier",
+        "System"
+      ],
+      [
+        "User",
+        "enters",
+        "Title and priority; deadline omitted",
+        "System"
+      ],
+      [
+        "System",
+        "creates",
+        "Pending task without deadline",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "New task identifier",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "08",
+    "title": "View tasks",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Owned list identifier",
+        "System"
+      ],
+      [
+        "System",
+        "collects",
+        "Tasks from the selected list",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "Task identifiers, titles, priorities, deadlines and statuses",
+        "User"
+      ]
+    ],
+    "annotation": "A missing deadline is displayed as “No deadline”."
+  },
+  {
+    "id": "08a",
+    "title": "View empty list",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Empty owned list identifier",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Empty list message",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "09",
+    "title": "Edit pending task",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Pending task identifier",
+        "System"
+      ],
+      [
+        "User",
+        "enters",
+        "New title, priority and deadline",
+        "System"
+      ],
+      [
+        "System",
+        "replaces",
+        "Edited task with unchanged identifier",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "Task edit confirmation",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "09a",
+    "title": "Remove deadline",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Pending task identifier",
+        "System"
+      ],
+      [
+        "User",
+        "enters",
+        "Valid title and priority; deadline omitted",
+        "System"
+      ],
+      [
+        "System",
+        "replaces",
+        "Task without deadline; same identifier",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "Task edit confirmation",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "09b",
+    "title": "Reject completed task edit",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Completed task identifier",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Completed task cannot be edited; task retained",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "09c",
+    "title": "Reject invalid edit atomically",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Pending task identifier",
+        "System"
+      ],
+      [
+        "User",
+        "enters",
+        "New values including an invalid value",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Validation message; original task retained",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "10",
+    "title": "Complete task",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Pending task identifier",
+        "System"
+      ],
+      [
+        "User",
+        "chooses",
+        "Done status",
+        "System"
+      ],
+      [
+        "System",
+        "updates",
+        "Task status to done",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "Status change confirmation",
+        "User"
+      ]
+    ],
+    "annotation": "The next list summary reflects the changed pending count."
+  },
+  {
+    "id": "10a",
+    "title": "Reopen task",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Done task identifier",
+        "System"
+      ],
+      [
+        "User",
+        "chooses",
+        "Pending status",
+        "System"
+      ],
+      [
+        "System",
+        "updates",
+        "Task status to pending",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "Status change confirmation",
+        "User"
+      ]
+    ],
+    "annotation": "The next list summary reflects the changed pending count."
+  },
+  {
+    "id": "10b",
+    "title": "Reject unchanged status",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Owned task identifier",
+        "System"
+      ],
+      [
+        "User",
+        "chooses",
+        "Status already held by the task",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Status already set; task retained",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "10c",
+    "title": "Reject invalid status",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Owned task identifier",
+        "System"
+      ],
+      [
+        "User",
+        "chooses",
+        "Invalid status",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Invalid status; task retained",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "11",
+    "title": "Confirm task deletion",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Owned task identifier (either status)",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Deletion confirmation prompt",
+        "User"
+      ],
+      [
+        "User",
+        "confirms",
+        "Deletion decision",
+        "System"
+      ],
+      [
+        "System",
+        "removes",
+        "Task",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "Task deletion confirmation",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "11a",
+    "title": "Cancel task deletion",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Owned task identifier",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Deletion confirmation prompt",
+        "User"
+      ],
+      [
+        "User",
+        "declines",
+        "Deletion decision",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Cancellation; task retained",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "11b",
+    "title": "Reject invalid confirmation",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Owned task identifier",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Deletion confirmation prompt",
+        "User"
+      ],
+      [
+        "User",
+        "enters",
+        "Invalid confirmation choice",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Invalid confirmation; task retained",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "12",
+    "title": "View overdue tasks",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "opens",
+        "Overdue tasks option",
+        "System"
+      ],
+      [
+        "System",
+        "collects",
+        "Own pending tasks due before today",
+        null
+      ],
+      [
+        "System",
+        "orders",
+        "Tasks by deadline, then identifier",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "Overdue tasks with list names",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "12a",
+    "title": "View no overdue tasks",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "opens",
+        "Overdue tasks option",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "No overdue tasks message",
+        "User"
+      ]
+    ]
+  }
+]

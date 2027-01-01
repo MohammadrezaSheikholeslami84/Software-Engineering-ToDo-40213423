@@ -1,0 +1,14 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", nodesep=.35, ranksep=.48, splines=polyline];
+node [shape=record,fontname="DejaVu Sans",fontsize=11,color="#334155",style=filled,fillcolor="#f4f8fc"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#334155",arrowsize=.8];
+subgraph cluster_repo {
+label="AppContext: creates data implementations";fontname="DejaVu Sans";fontsize=13;color="#a4b7c8";style=rounded; margin=15;
+C3 [label="{AppContext}"];
+U3 [label="{InMemoryUserRepository}"];
+L3 [label="{InMemoryTodoListRepository}"];
+T3 [label="{InMemoryTaskRepository}"];
+C3 -> {U3 L3 T3} [style=dashed,arrowhead=vee,label="«create»"];
+}
+
+}

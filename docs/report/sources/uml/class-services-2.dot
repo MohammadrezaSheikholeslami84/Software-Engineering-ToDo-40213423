@@ -1,0 +1,13 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", nodesep=.35, ranksep=.48, splines=polyline];
+node [shape=record,fontname="DejaVu Sans",fontsize=11,color="#334155",style=filled,fillcolor="#f4f8fc"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#334155",arrowsize=.8];
+subgraph cluster_list {
+label="List use cases";fontname="DejaVu Sans";fontsize=13;color="#a4b7c8";style=rounded; margin=15;
+List [label="{ListService|- lists : TodoListRepository\l- tasks : TaskRepository\l- session : Session\l|+ ListService(lists : TodoListRepository, tasks : TaskRepository,\l   session : Session)\l+ createList(name : String) : long\l+ viewLists() : List\<ListSummary\>\l+ deleteList(listId : long) : void\l}"];
+Summary [label="{ListSummary|- id : long\l- name : String\l- pendingCount : long\l|+ id() : long\l+ name() : String\l+ pendingCount() : long\l}"];
+S2 [label="{Session}"];
+List -> S2 [arrowhead=vee,headlabel="1"]; List -> Summary [style=dashed,arrowhead=vee,label="returns"];
+}
+
+}

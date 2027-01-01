@@ -1,0 +1,8 @@
+digraph G {
+graph [rankdir=TB,bgcolor=white,nodesep=.25,ranksep=.30]; node [shape=box,style="rounded,filled",fillcolor="#edf4fa",color="#334155",fontname="DejaVu Sans",fontsize=12]; edge [fontname="DejaVu Sans",fontsize=10,color="#334155"];
+s [shape=circle,label="",width=.15,height=.15,fixedsize=true,style=filled,fillcolor="#172b3b"];
+a [label="CLI: select Delete"]; d0 [shape=diamond,label="Authenticated?"]; b [label="CLI: read task ID"]; d1 [shape=diamond,label="Valid ID?"]; c [label="TaskService: selectTask"]; d2 [shape=diamond,label="Owner and access valid?"]; e [label="CLI: read y/n"]; d3 [shape=diamond,label="Valid confirmation?"]; f [label="TaskService: deleteTask(id, confirmed)\nRecheck ownership"]; d4 [shape=diamond,label="Access valid?"]; d5 [shape=diamond,label="Confirmed?"]; g [label="TaskRepository: delete"]; d6 [shape=diamond,label="Write successful?"]; h [label="CLI: display deleted"]; cancel [label="CLI: display cancelled"];
+s->a->d0; d0->b[label="[yes]"]; b->d1; d1->c[label="[yes]"]; c->d2; d2->e[label="[yes]"]; e->d3; d3->f[label="[yes]"]; f->d4; d4->d5[label="[yes]"]; d5->g[label="[yes]"]; d5->cancel[label="[no]"]; g->d6; d6->h[label="[yes]"];
+merge [shape=diamond,label="",width=.2,height=.2,fixedsize=true]; d0->merge[label="[no]"]; d1->merge[label="[no]"]; d2->merge[label="[no]"]; d3->merge[label="[no]"]; d4->merge[label="[no]"]; d6->merge[label="[no]"]; err [label="CLI: display applicable error",fillcolor="#fff3ef"]; merge->err;
+node [shape=doublecircle,label="",width=.22,height=.22,fixedsize=true,style=filled,fillcolor="#172b3b"]; h->z1; cancel->z2; err->z3;
+}

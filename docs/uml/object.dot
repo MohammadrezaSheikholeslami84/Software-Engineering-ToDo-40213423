@@ -2,9 +2,9 @@ digraph ObjectDiagram {
 graph [rankdir=TB,bgcolor="white",nodesep=.35,ranksep=.5];
 node [shape=plain,fontname="DejaVu Sans"];
 edge [dir=none,color="#334155",fontname="DejaVu Sans",fontsize=10];
-u [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#e8f1f8"><U>alice : User</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 1<BR/>username = "alice"<BR/>passwordHash = [protected]</TD></TR></TABLE>>];
-l [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#e8f1f8"><U>work : TodoList</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 1<BR/>ownerId = 1<BR/>name = "Work"</TD></TR></TABLE>>];
-a [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#e8f1f8"><U>read : Task</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 1<BR/>listId = 1<BR/>title = "Read"<BR/>priority = LOW<BR/>dueDate = 2027-01-02<BR/>status = PENDING</TD></TR></TABLE>>];
-b [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#e8f1f8"><U>review : Task</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 2<BR/>listId = 1<BR/>title = "Review"<BR/>priority = HIGH<BR/>dueDate = empty<BR/>status = DONE</TD></TR></TABLE>>];
+u [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#e8f1f8"><U>alice : User</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 1<BR/>username = Username("alice")<BR/>passwordHash = [protected]</TD></TR></TABLE>>];
+l [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#e8f1f8"><U>work : TodoList</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 1<BR/>ownerId = 1<BR/>name = ListName("Work")</TD></TR></TABLE>>];
+a [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#e8f1f8"><U>read : Task</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 1<BR/>listId = 1<BR/>title = TaskTitle("Read")<BR/>priority = LOW<BR/>dueDate = Optional.of(DueDate(2027-01-02))<BR/>status = PENDING</TD></TR></TABLE>>];
+b [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#e8f1f8"><U>review : Task</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 2<BR/>listId = 1<BR/>title = TaskTitle("Review")<BR/>priority = HIGH<BR/>dueDate = Optional.empty()<BR/>status = DONE</TD></TR></TABLE>>];
 u -> l [label="owns"];l -> a [label="contains"];l -> b [label="contains"];
 }

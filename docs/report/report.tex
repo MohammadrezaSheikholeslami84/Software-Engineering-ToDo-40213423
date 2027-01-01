@@ -1,0 +1,441 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{graphicx,longtable,booktabs,xcolor,caption,needspace}
+\captionsetup{hypcap=false}
+\usepackage[hidelinks,unicode,linktoc=none]{hyperref}
+\usepackage{fontspec}
+\usepackage[bidi=default,layout=sectioning.tabular]{babel}
+\babelprovide[import,main]{persian}
+\babelprovide[import]{english}
+\babelfont{rm}[Script=Arabic,AutoFakeBold=2]{B Nazanin}
+\babelfont[english]{rm}{Liberation Sans}
+\babelfont[english]{tt}{Liberation Mono}
+\newcommand{\lr}[1]{\foreignlanguage{english}{#1}}
+\newenvironment{latin}{\begin{otherlanguage}{english}}{\end{otherlanguage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.07}
+\setlength{\tabcolsep}{3pt}
+\sloppy
+\setcounter{tocdepth}{2}
+\newcommand{\LTRgraphic}[2][]{\leavevmode\hbox{\beginL\includegraphics[#1]{#2}\endL}}
+\begin{document}
+\fontsize{13}{17}\selectfont
+\begin{titlepage}\centering\LTRgraphic[width=36mm]{figures/aut-logo.jpeg}\par\vspace{5mm}
+{\Large دانشگاه صنعتی امیرکبیر (پلی‌تکنیک تهران)\par}
+دانشکده ریاضی و علوم کامپیوتر\par\vspace{12mm}
+{\Large میان‌ترم عملی فردی\par}
+{\huge\bfseries مدیریت کارهای روزانه\par}
+{\Large\lr{To Do List}\par}\vspace{10mm}
+درس: اصول طراحی نرم‌افزار\par
+استاد درس: دکتر هانیه فلاح\par\vspace{10mm}
+{\fontsize{17}{24}\selectfont
+نام دانشجو: محمدرضا شیخ الاسلامی\par
+شماره دانشجویی: ۴۰۲۱۳۴۲۳\par}\vspace{10mm}
+مخزن \lr{GitHub} پروژه\par
+{\scriptsize\lr{\url{https://github.com/MohammadrezaSheikholeslami84/Software-Engineering-ToDo-40213423}}}\par
+\vfill دی ۱۴۰۵
+\end{titlepage}
+\setcounter{page}{2}
+\renewcommand{\contentsname}{فهرست مطالب}{\small\tableofcontents}\par{\footnotesize برای رفتن به بخش مورد نظر، عنوان یا شماره صفحه در فهرست را انتخاب کنید.}\clearpage
+
+\section{تحلیل نیازمندی‌ها و دامنه}
+مسئله، مدیریت شخصی فهرست‌ها و کارهای روزانه در یک برنامه جاوا با رابط خط فرمان است. داده‌ها فقط تا پایان اجرای برنامه در حافظه باقی می‌مانند. نقش مهمان تنها ثبت‌نام و ورود است؛ کاربر احرازشده پس از ورود به عملیات فهرست و کار دسترسی دارد.\par
+قید مشترک داستان‌های ۴ تا ۱۲: دسترسی فقط به داده‌های خود کاربر مجاز است. شناسه ناموجود یا متعلق به دیگری با پیام یکسان «مورد یافت نشد» رد می‌شود. هیچ عملیات ناموفق نباید داده‌ها را تغییر دهد.\par
+\begin{longtable}{p{0.638\linewidth}p{0.183\linewidth}p{0.088\linewidth}}
+\toprule
+\textbf{شرط پذیرش} & \textbf{قابلیت} & \textbf{داستان}\\ \midrule \endhead
+نام کاربری پس از حذف فاصله‌های ابتدا و انتها یکتا؛ رمز ضروری و حداقل ۸ نویسه؛ هش با نمک تصادفی. & ثبت‌نام & ۰۱\\[3pt]فقط اطلاعات صحیح نشست می‌سازد؛ در خطا کاربر مهمان باقی می‌ماند. & ورود & ۰۲\\[3pt]نشست پاک می‌شود؛ داده‌ها حفظ و عملیات ۴ تا ۱۲ تا ورود مجدد مسدود می‌شوند. & خروج & ۰۳\\[3pt]نام ۱ تا ۴۰ نویسه پس از حذف فاصله‌ها؛ یکتا در محدوده مالک. & ایجاد فهرست & ۰۴\\[3pt]شناسه، نام، تعداد کارهای انجام‌نشده حتی صفر؛ پیام برای حالت خالی. & مشاهده فهرست‌ها & ۰۵\\[3pt]فقط فهرست خالی حذف شود؛ حتی یک کار انجام‌شده مانع حذف است. & حذف فهرست & ۰۶\\[3pt]عنوان ۱ تا ۸۰ نویسه؛ تکرار مجاز؛ اولویت کم/متوسط/زیاد؛ تاریخ میلادی معتبر از امروز به بعد یا بدون مهلت؛ وضعیت آغازین انجام‌نشده. & افزودن کار & ۰۷\\[3pt]نمایش شناسه، عنوان، اولویت، مهلت و وضعیت؛ عبارت بدون مهلت و پیام فهرست خالی. & مشاهده کارها & ۰۸\\[3pt]فقط کار انجام‌نشده؛ اعتبارسنجی تمام مقادیر جدید؛ امکان حذف مهلت؛ جایگزینی یک‌باره. & ویرایش کار & ۰۹\\[3pt]تغییر دوطرفه؛ وضعیت تکراری رد شود؛ شمارش باقی‌مانده به‌روز باشد. & تغییر وضعیت & ۱۰\\[3pt]هر دو وضعیت مجاز؛ پس از تأیید حذف؛ انصراف بدون تغییر. & حذف کار & ۱۱\\[3pt]فقط انجام‌نشده با مهلت پیش از امروز، نام فهرست و ترتیب مهلت و سپس شناسه صعودی. & عقب‌افتاده‌ها & ۱۲\\[3pt]
+\bottomrule
+\end{longtable}
+\subsection{فرض‌های صریح طراحی}
+شناسه‌ها از یک شمارنده مثبت برای هر نوع موجودیت تولید می‌شوند و شناسه کار در کل فهرست‌ها یکتا است. نام کاربری و نام فهرست پس از نرمال‌سازی نسبت به بزرگی حروف حساس‌اند. رمز عبور بدون حذف فاصله‌ها هش می‌شود؛ رمز تماماً خالی پذیرفته نیست. ثبت‌نام به‌تنهایی نشست ورود ایجاد نمی‌کند.\par
+تاریخ‌ها بر پایه تقویم میلادی و زمان سیستم اجرا هستند. تاریخ مهلت موجود پس از گذشت زمان می‌تواند عقب‌افتاده شود. در ویرایش، مقادیر نهایی دوباره اعتبارسنجی می‌شوند؛ مهلت گذشته باید حذف یا اصلاح شود. این نرم‌افزار تک‌پردازه و تک‌کاربر فعال در هر نشست است.\par
+\clearpage
+
+\subsection{واژه‌نامه دامنه}
+\begin{longtable}{p{.65\linewidth}p{.25\linewidth}}
+\toprule تعریف در پروژه & مفهوم\\\midrule\endhead
+حساب دارای شناسه پایدار و نام کاربری یکتا. & کاربر\\مجموعه منطقی کارهای متعلق به یک کاربر. & فهرست\\موجودیت دارای عنوان، اولویت، وضعیت و مهلت اختیاری. & کار\\شناسه حساب فعال؛ مستقل از عمر داده‌های حساب. & نشست\\کار انجام‌نشده با مهلت پیش از تاریخ جاری. & عقب‌افتاده\\
+\bottomrule\end{longtable}
+\section{داستان‌های دامنه}
+\subsection{راهنمای خواندن نمودارها}
+آیکون انسان نشان‌دهنده نقش مهمان یا کاربر و آیکون رایانه نشان‌دهنده سامانه است. اشیای کاری با آیکون سند، جدول، قفل (اطلاعات حساب)، تقویم (مهلت) یا حباب پیام از یکدیگر متمایز شده‌اند. شماره کنار فعل، ترتیب فعالیت را تعیین می‌کند. مسیر اصلی نتیجه موفق را نشان می‌دهد و مسیر جایگزین می‌تواند یک حالت معتبر دیگر یا رد عملیات باشد.\par
+
+نقش‌های انسانی و سامانه با آیکون‌های متمایز نمایش داده شده‌اند. فعالیت شماره‌دار از نقش آغاز می‌شود، به شیء کاری می‌رسد و در صورت انتقال، پیکان دوم گیرنده را مشخص می‌کند. مسیرهای جایگزین به‌صورت داستان مستقل رسم شده‌اند.\par
+منابع: \lr{docs/domain/stories.json} و \lr{docs/domain/US*.svg.} مسیرهای مشترک نبود نشست و شناسه ناموجود یا نامتعلق برای عملیات مربوط کاربرد دارند.\par
+\textbf{۱۲ مسیر اصلی به همراه \lr{26} مسیر جایگزین؛ مجموع \lr{38} نمودار.}\par
+\Needspace{0.42\textheight}\subsection{داستان ۰۱ - ثبت‌نام}
+نام کاربری پس از حذف فاصله‌های ابتدا و انتها یکتا؛ رمز ضروری و حداقل ۸ نویسه؛ هش با نمک تصادفی.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US01.pdf}\captionof{figure}{\lr{US01 — Register}}\label{fig:US01}\par{\small ثبت حساب، نشست را باز نمی‌کند؛ در مسیرهای رد هیچ حسابی درج نمی‌شود.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US01a.pdf}\captionof{figure}{\lr{US01a — Reject missing credentials}}\label{fig:US01a}\par{\small نام یا رمز خالی پیش از ایجاد حساب رد می‌شود.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US01b.pdf}\captionof{figure}{\lr{US01b — Reject short password}}\label{fig:US01b}\par{\small رمز کوتاه‌تر از هشت نویسه هیچ حسابی ایجاد نمی‌کند.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US01c.pdf}\captionof{figure}{\lr{US01c — Reject normalized duplicate}}\label{fig:US01c}\par{\small یکتایی پس از حذف فاصله‌های پیرامونی کنترل می‌شود.}\end{minipage}\par
+\par\medskip
+\Needspace{0.42\textheight}\subsection{داستان ۰۲ - ورود}
+فقط اطلاعات صحیح نشست می‌سازد؛ در خطا کاربر مهمان باقی می‌ماند.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US02.pdf}\captionof{figure}{\lr{US02 — Log in}}\label{fig:US02}\par{\small تنها تطبیق رمز با هش ذخیره‌شده اجازه ایجاد نشست را می‌دهد.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US02a.pdf}\captionof{figure}{\lr{US02a — Reject invalid login}}\label{fig:US02a}\par{\small نام ناموجود و رمز نادرست هر دو بدون ایجاد نشست رد می‌شوند.}\end{minipage}\par
+\par\medskip
+\Needspace{0.42\textheight}\subsection{داستان ۰۳ - خروج}
+نشست پاک می‌شود؛ داده‌ها حفظ و عملیات ۴ تا ۱۲ تا ورود مجدد مسدود می‌شوند.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US03.pdf}\captionof{figure}{\lr{US03 — Log out}}\label{fig:US03}\par{\small خروج فقط نشست را پاک می‌کند؛ داده‌های حساب باقی می‌مانند.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US03a.pdf}\captionof{figure}{\lr{US03a — Reject protected operation as guest}}\label{fig:US03a}\par{\small بعد از خروج، درخواست عملیات محافظت‌شده پیش از دریافت فیلدهای اضافی رد می‌شود.}\end{minipage}\par
+\par\medskip
+\Needspace{0.42\textheight}\subsection{داستان ۰۴ - ایجاد فهرست}
+نام ۱ تا ۴۰ نویسه پس از حذف فاصله‌ها؛ یکتا در محدوده مالک.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US04.pdf}\captionof{figure}{\lr{US04 — Create list}}\label{fig:US04}\par{\small یکتایی نام در محدوده مالک است، نه کل سامانه.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US04a.pdf}\captionof{figure}{\lr{US04a — Reject invalid list name}}\label{fig:US04a}\par{\small نام خالی یا بیش از چهل نویسه پذیرفته نمی‌شود.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US04b.pdf}\captionof{figure}{\lr{US04b — Reject duplicate list name}}\label{fig:US04b}\par{\small تکرار نام فقط برای همان مالک ممنوع است.}\end{minipage}\par
+\par\medskip
+\Needspace{0.42\textheight}\subsection{داستان ۰۵ - مشاهده فهرست‌ها}
+شناسه، نام، تعداد کارهای انجام‌نشده حتی صفر؛ پیام برای حالت خالی.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US05.pdf}\captionof{figure}{\lr{US05 — View lists}}\label{fig:US05}\par{\small شمارش کارهای انجام‌نشده از داده جاری محاسبه می‌شود.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US05a.pdf}\captionof{figure}{\lr{US05a — View no lists}}\label{fig:US05a}\par{\small نبود فهرست نتیجه موفق جست‌وجو است، نه خطای مخزن.}\end{minipage}\par
+\par\medskip
+\Needspace{0.42\textheight}\subsection{داستان ۰۶ - حذف فهرست}
+فقط فهرست خالی حذف شود؛ حتی یک کار انجام‌شده مانع حذف است.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US06.pdf}\captionof{figure}{\lr{US06 — Delete empty list}}\label{fig:US06}\par{\small وجود هر کار، حتی انجام‌شده، مانع حذف فهرست است.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US06a.pdf}\captionof{figure}{\lr{US06a — Reject list with tasks}}\label{fig:US06a}\par{\small وجود کار در هر وضعیت، حذف فهرست را متوقف می‌کند.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US06b.pdf}\captionof{figure}{\lr{US06b — Reject unavailable list identifier (shared)}}\label{fig:US06b}\par{\small شناسه ناموجود یا متعلق به دیگری عمداً پیام یکسان دارد.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US06c.pdf}\captionof{figure}{\lr{US06c — Reject unavailable task identifier (shared)}}\label{fig:US06c}\par{\small مالک کار از طریق فهرست آن تعیین می‌شود؛ داده دیگری افشا نمی‌شود.}\end{minipage}\par
+\par\medskip
+\Needspace{0.42\textheight}\subsection{داستان ۰۷ - افزودن کار}
+عنوان ۱ تا ۸۰ نویسه؛ تکرار مجاز؛ اولویت کم/متوسط/زیاد؛ تاریخ میلادی معتبر از امروز به بعد یا بدون مهلت؛ وضعیت آغازین انجام‌نشده.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US07.pdf}\captionof{figure}{\lr{US07 — Add task}}\label{fig:US07}\par{\small اعتبارسنجی پیش از درج انجام می‌شود و نبود مهلت یک حالت معتبر است.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US07a.pdf}\captionof{figure}{\lr{US07a — Reject invalid title}}\label{fig:US07a}\par{\small عنوان خالی یا بیش از هشتاد نویسه پیش از درج رد می‌شود.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US07b.pdf}\captionof{figure}{\lr{US07b — Reject invalid priority}}\label{fig:US07b}\par{\small فقط سه مقدار اولویت مجاز است.}\end{minipage}\par
+\par\medskip
+\Needspace{0.42\textheight}\subsection{داستان ۰۷ - افزودن کار (ادامه)}
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US07c.pdf}\captionof{figure}{\lr{US07c — Reject invalid Gregorian date}}\label{fig:US07c}\par{\small تاریخ غیرقابل تبدیل به تاریخ میلادی معتبر رد می‌شود.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US07d.pdf}\captionof{figure}{\lr{US07d — Reject past deadline}}\label{fig:US07d}\par{\small مهلت پیش از امروز مجاز نیست؛ امروز پذیرفته می‌شود.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US07e.pdf}\captionof{figure}{\lr{US07e — Add task without deadline}}\label{fig:US07e}\par{\small مهلت اختیاری است؛ کار بدون مهلت نیز با وضعیت انجام‌نشده درج می‌شود.}\end{minipage}\par
+\par\medskip
+\Needspace{0.42\textheight}\subsection{داستان ۰۸ - مشاهده کارها}
+نمایش شناسه، عنوان، اولویت، مهلت و وضعیت؛ عبارت بدون مهلت و پیام فهرست خالی.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US08.pdf}\captionof{figure}{\lr{US08 — View tasks}}\label{fig:US08}\par{\small فهرست خالی نتیجه موفق است و با خطای دسترسی تفاوت دارد.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US08a.pdf}\captionof{figure}{\lr{US08a — View empty list}}\label{fig:US08a}\par{\small فهرست موجود و خالی پیام مستقل دارد.}\end{minipage}\par
+\par\medskip
+\Needspace{0.42\textheight}\subsection{داستان ۰۹ - ویرایش کار}
+فقط کار انجام‌نشده؛ اعتبارسنجی تمام مقادیر جدید؛ امکان حذف مهلت؛ جایگزینی یک‌باره.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US09.pdf}\captionof{figure}{\lr{US09 — Edit pending task}}\label{fig:US09}\par{\small جایگزینی فقط پس از اعتبارسنجی کامل انجام می‌شود؛ شناسه ثابت می‌ماند.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US09a.pdf}\captionof{figure}{\lr{US09a — Remove deadline}}\label{fig:US09a}\par{\small حذف مهلت با حفظ شناسه و دیگر قواعد ویرایش ممکن است.}\end{minipage}\par
+\par\medskip
+\Needspace{0.42\textheight}\subsection{داستان ۰۹ - ویرایش کار (ادامه)}
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US09b.pdf}\captionof{figure}{\lr{US09b — Reject completed task edit}}\label{fig:US09b}\par{\small کار انجام‌شده پیش از درخواست مقادیر جدید رد می‌شود.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US09c.pdf}\captionof{figure}{\lr{US09c — Reject invalid edit atomically}}\label{fig:US09c}\par{\small اگر یک مقدار نامعتبر باشد همه فیلدهای قبلی محفوظ می‌مانند.}\end{minipage}\par
+\par\medskip
+\Needspace{0.42\textheight}\subsection{داستان ۱۰ - تغییر وضعیت}
+تغییر دوطرفه؛ وضعیت تکراری رد شود؛ شمارش باقی‌مانده به‌روز باشد.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US10.pdf}\captionof{figure}{\lr{US10 — Complete task}}\label{fig:US10}\par{\small تغییر وضعیت دوطرفه است و درخواست تکراری رد می‌شود.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US10a.pdf}\captionof{figure}{\lr{US10a — Reopen task}}\label{fig:US10a}\par{\small بازگشت به انجام‌نشده شمارش باقی‌مانده را افزایش می‌دهد.}\end{minipage}\par
+\par\medskip
+\Needspace{0.42\textheight}\subsection{داستان ۱۰ - تغییر وضعیت (ادامه)}
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US10b.pdf}\captionof{figure}{\lr{US10b — Reject unchanged status}}\label{fig:US10b}\par{\small ثبت وضعیت فعلی هیچ تغییری ایجاد نمی‌کند.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US10c.pdf}\captionof{figure}{\lr{US10c — Reject invalid status}}\label{fig:US10c}\par{\small مقدار خارج از دو وضعیت مجاز در رابط رد می‌شود.}\end{minipage}\par
+\par\medskip
+\Needspace{0.42\textheight}\subsection{داستان ۱۱ - حذف کار}
+هر دو وضعیت مجاز؛ پس از تأیید حذف؛ انصراف بدون تغییر.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US11.pdf}\captionof{figure}{\lr{US11 — Confirm task deletion}}\label{fig:US11}\par{\small تأیید کاربر شرط حذف است؛ انصراف داده را تغییر نمی‌دهد.}\end{minipage}\par
+\par\medskip
+\Needspace{0.42\textheight}\subsection{داستان ۱۱ - حذف کار (ادامه)}
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US11a.pdf}\captionof{figure}{\lr{US11a — Cancel task deletion}}\label{fig:US11a}\par{\small انصراف پس از کنترل مالکیت کار را حفظ می‌کند.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US11b.pdf}\captionof{figure}{\lr{US11b — Reject invalid confirmation}}\label{fig:US11b}\par{\small پاسخ خارج از دو گزینه مجاز پیش از حذف رد می‌شود.}\end{minipage}\par
+\par\medskip
+\Needspace{0.42\textheight}\subsection{داستان ۱۲ - عقب‌افتاده‌ها}
+فقط انجام‌نشده با مهلت پیش از امروز، نام فهرست و ترتیب مهلت و سپس شناسه صعودی.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US12.pdf}\captionof{figure}{\lr{US12 — View overdue tasks}}\label{fig:US12}\par{\small فقط کار انجام‌نشده با مهلت قبل از امروز در نتیجه قرار می‌گیرد.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.8in,keepaspectratio]{figures/US12a.pdf}\captionof{figure}{\lr{US12a — View no overdue tasks}}\label{fig:US12a}\par{\small نبود کار عقب‌افتاده نتیجه موفق فیلتر است.}\end{minipage}\par
+\clearpage
+\section{مدل دامنه}
+موجودیت‌ها با شناسه پایدار تعریف شده‌اند: کاربر، فهرست و کار. هر فهرست دقیقاً یک مالک و هر کار دقیقاً یک فهرست دارد. کاربر می‌تواند صفر تا چند فهرست و فهرست صفر تا چند کار داشته باشد. حذف آبشاری وجود ندارد و حذف فهرست غیرخالی ممنوع است.\par
+اشیای مقداری با مقدار خود شناخته می‌شوند؛ نام کاربری، نام فهرست، عنوان، هش رمز و مهلت تغییرپذیر نیستند. اولویت و وضعیت نوع شمارشی‌اند. فیلدهای شناسه و مالکیت در نسخه نهایی به‌صورت شناسه خارجی ذخیره می‌شوند؛ رابطه در نمودار مفهومی بیانگر مالکیت منطقی است. اشیای مقداری به‌صورت نوع فیلد و وابستگی نوعی نمایش داده شده‌اند؛ تعدد مستقل برای رابطه تکراری اشیای مقداری فرض نشده است. مهلت از نظر معنایی صفر یا یک است. رابطه فهرست و کار رابطه منطقی است؛ لوزی ترکیب رسم نشده است زیرا حذف آبشاری در این سامانه اجرا نمی‌شود و حذف فهرست غیرخالی ممنوع است.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=.60\textheight,keepaspectratio]{figures/domain-model-entities.pdf}\captionof{figure}{موجودیت‌ها و تعدد روابط}\label{fig:domain-model-entities}\par{\small هر فهرست دقیقاً یک مالک دارد و هر کار به یک فهرست تعلق دارد؛ دو انتهای رابطه به‌ترتیب یک و صفر تا چند هستند.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=.27\textheight,keepaspectratio]{figures/domain-model-values.pdf}\captionof{figure}{اشیای مقداری و انواع شمارشی}\label{fig:domain-model-values}\par{\small نوع فیلدهای نمودار موجودیت‌ها به این کلاس‌ها ارجاع می‌دهد؛ مهلت دارای مقدار اختیاری است.}\end{minipage}\par
+نمای کامل هر دو بخش با فیلدها، عملیات دامنه و تعدد روابط؛ فایل اصلی: \lr{domain-model.dot.}\par
+\Needspace{.25\textheight}\section{پیاده‌سازی اولیه و بازطراحی}
+نسخه اولیه از مدل‌های ثابت و سرویس‌های مجزا، \lr{CLI} و راه‌اندازی استفاده می‌کرد، اما سرویس‌ها به یک ساختار مشترک در حافظه وابسته بودند. این نسخه پس از اجرای ۸۷ آزمون پذیرش ثبت شد.\par
+در نسخه نهایی، ذخیره‌سازی در سه پیاده‌سازی مستقل مخزن قرار گرفته است. سرویس‌ها فقط واسط‌های مخزن را در سازنده دریافت می‌کنند و نقطه راه‌اندازی، وابستگی‌های واقعی را می‌سازد. \lr{CLI} منطق مالکیت، فیلتر و تغییر وضعیت را پیاده نمی‌کند.\par
+\begin{longtable}{p{0.462\linewidth}p{0.448\linewidth}}
+\toprule
+\textbf{نسخه نهایی} & \textbf{نسخه اولیه}\\ \midrule \endhead
+سه قرارداد مخزن و سه پیاده‌سازی درون‌حافظه‌ای & ساختار مشترک \lr{MemoryData} با \lr{Map}ها\\[3pt]تزریق واسط مخزن از طریق سازنده & وابستگی سرویس به نمایش داده\\[3pt]مرز روشن ارائه، کاربرد، مدل و دسترسی داده & ساختار منطق و داده در یک بسته\\[3pt]همان ۸۷ آزمون، به علاوه ۲۲ آزمون قرارداد مخزن & رفتار ۸۷ آزمون پایه\\[3pt]
+\bottomrule
+\end{longtable}
+\Needspace{.25\textheight}\subsection{نمونه کد واقعی قبل و بعد}
+تغییر زیر در همان متد ویرایش کار رخ داده است. نسخه اولیه مستقیماً ساختار داده مشترک را تغییر می‌دهد؛ نسخه نهایی همان شیء معتبر را از طریق قرارداد مخزن جایگزین می‌کند.
+\begin{latin}\small
+\begin{verbatim}
+// Before: TaskService.editTask (ac76a4e)
+Task updated = task.edit(title, priority, date);
+data.tasks.put(taskId, updated);
+// After: TaskService.editTask
+Task updated = task.edit(title, priority, date);
+tasks.replace(updated);
+\end{verbatim}
+\end{latin}
+در هر دو نسخه اعتبارسنجی پیش از این خطوط انجام می‌شود. تفاوت در وابستگی و مسئولیت ثبت است، نه تغییر رفتار.
+\Needspace{.43\textheight}\subsection{مقایسه تصویری معماری}
+در نسخه اولیه سرویس به نمایش مشترک داده وابسته بود. در نسخه بازطراحی‌شده وابستگی به قرارداد منتقل شده و پیاده‌سازی حافظه‌ای آن را محقق می‌کند. تغییر فناوری ذخیره‌سازی در نقطه راه‌اندازی انجام می‌شود، اما سازگاری قرارداد و قواعد مالکیت همچنان ضروری است.
+\begin{center}\LTRgraphic[width=.85\linewidth]{figures/architecture-comparison.pdf}\captionof{figure}{مقایسه معماری اولیه و بازطراحی‌شده}\label{fig:architecture-comparison}\end{center}
+\section{اصول \lr{SOLID} و انتزاع}
+\begin{longtable}{p{0.795\linewidth}p{0.115\linewidth}}
+\toprule
+\textbf{نمونه در همین پروژه} & \textbf{اصل}\\ \midrule \endhead
+سه سرویس برای حساب، فهرست و کار؛ \lr{CLI} فقط دریافت و نمایش؛ مخزن فقط دسترسی داده. دلیل تغییر هر قسمت جداست. & \lr{SRP}\\[3pt]تغییر روش ذخیره‌سازی یا راهبرد هش با جایگزینی پیاده‌سازی قرارداد؛ سرویس نیاز به تغییر ندارد. & \lr{OCP}\\[3pt]پیاده‌سازی واقعی و مخزن تزریق‌شده در آزمون از قرارداد جست‌وجو، نتیجه خالی و خطای دسترسی پیروی می‌کنند. & \lr{LSP}\\[3pt]سه واسط متمرکز بر نیاز حساب، فهرست و کار؛ عملیات غیرضروری \lr{CRUD} به واسط‌ها تحمیل نشده است. & \lr{ISP}\\[3pt]سرویس‌ها به \lr{UserRepository}، \lr{TodoListRepository} و \lr{TaskRepository} وابسته‌اند و در سازنده آن‌ها را دریافت می‌کنند. & \lr{DIP}\\[3pt]
+\bottomrule
+\end{longtable}
+\subsection{انتزاع داده و رویه‌ای}
+فیلدهای داخلی \lr{Map} خصوصی‌اند. مجموعه‌های برگشتی \lr{snapshot} غیرقابل تغییر هستند و عناصر نیز تغییرناپذیرند. قراردادهای جست‌وجو، درج، جایگزینی و حذف با پیش‌شرط و نتیجه مشخص شده‌اند. نتیجه خالی یعنی جست‌وجو کامل شده ولی رکوردی وجود ندارد؛ \lr{DataAccessException} یعنی دسترسی به داده ناموفق بوده است.\par
+انسجام بالا و وابستگی کم با تفکیک مسئولیت‌ها و جلوگیری از دسترسی مستقیم \lr{CLI} به مخزن محقق شده است. نام‌گذاری روشن، ثابت‌های مشخص، توابع کوچک و پیام‌های خطای معنادار خوانایی کد را افزایش می‌دهند.\par
+\Needspace{.22\textheight}\subsection{تحلیل تفصیلی اصول طراحی}
+\textbf{\lr{SRP}:} تغییر قالب منو در رابط خط فرمان، تغییر قواعد مالکیت در سرویس و تغییر ساختار ذخیره در مخزن انجام می‌شود. تفکیک به معنای یک متد برای هر کلاس نیست؛ معیار، دلیل تغییر است.
+
+\textbf{\lr{OCP}:} افزودن مخزن پایدار با پیاده‌سازی قرارداد موجود ممکن است؛ سیم‌کشی در نقطه راه‌اندازی تغییر می‌کند. تغییر خود قواعد کسب‌وکار همچنان نیازمند تغییر سرویس است.
+
+\textbf{\lr{LSP}:} جایگزین مخزن باید پیش‌شرط‌ها، ترتیب نتایج، نتیجه خالی و خطای دسترسی را حفظ کند. آزمون مخزن حافظه تضمین همه پیاده‌سازی‌های آینده نیست.
+
+\textbf{\lr{ISP}:} واسط حساب فقط جست‌وجو و درج حساب را دارد؛ سرویس حساب مجبور به وابستگی به عملیات کار نیست. واسط فهرست و کار جدا هستند.
+
+\textbf{\lr{DIP}:} سرویس کار به قرارداد مخزن وابسته است، نه کلاس حافظه؛ نقطه راه‌اندازی پیاده‌سازی را انتخاب می‌کند. تزریق سازنده امکان آزمون مستقل را فراهم می‌کند.
+\subsection{انسجام، وابستگی و هزینه تغییر}
+انسجام سرویس کار از تمرکز عملیات مرتبط با چرخه عمر کار ناشی می‌شود. وابستگی به قرارداد مخزن، وابستگی به نمایش داخلی داده را حذف می‌کند اما وابستگی منطقی به مالکیت فهرست باقی می‌ماند. تغییر رابط کاربری عمدتاً در بسته ارائه، تغییر ذخیره‌سازی در مخزن و راه‌اندازی، و تغییر قاعده مهلت در مدل و سرویس اثر دارد. این تحلیل کیفی است و اندازه‌گیری تجربی هزینه توسعه نیست.
+\subsection{محدودیت‌ها}
+ذخیره‌سازی پایدار، هم‌زمانی چند پردازه، بازیابی پس از توقف و رابط گرافیکی در محدوده فعلی نیستند. مهاجرت به پایگاه داده نیازمند تضمین یکتایی و تراکنش متناسب با قراردادهاست.
+\subsection{نمونه واقعی انتزاع رویه‌ای}
+\begin{latin}\small
+\begin{verbatim}
+public void editTask(long taskId, String rawTitle,
+                     Priority priority, Optional<DueDate> date) {
+    Task task = selectEditableTask(taskId);
+    TaskTitle title = new TaskTitle(rawTitle);
+    validateFields(priority, date);
+    Task updated = task.edit(title, priority, date);
+    tasks.replace(updated);
+}
+\end{verbatim}
+\end{latin}
+این متد از کلاس واقعی سرویس کار است؛ جزئیات جست‌وجو و اعتبارسنجی در رویه‌های جدا پنهان شده‌اند و تغییر نهایی از طریق قرارداد مخزن انجام می‌شود.
+\Needspace{.25\textheight}\section{مسئولیت‌های هر داستان در لایه‌ها}
+در جدول، \lr{User}، \lr{List} و \lr{Task} نام کوتاه سه واسط مخزن هستند. سرویس مالکیت را بررسی می‌کند و رابط خط فرمان فقط ورودی و خروجی را مدیریت می‌کند.\par
+{\small \begin{longtable}{p{0.306\linewidth}p{0.278\linewidth}p{0.251\linewidth}p{0.075\linewidth}}
+\toprule
+\textbf{\lr{Repository}} & \textbf{\lr{Service}} & \textbf{\lr{CLI}} & \textbf{داستان}\\ \midrule \endhead
+\lr{User: findByUsername, insert} & \lr{AuthService.register} & دریافت نام کاربری و رمز؛ نمایش نتیجه & ۰۱\\[1pt]\lr{User: findByUsername} & \lr{AuthService.login} & دریافت اطلاعات ورود؛ نمایش نتیجه & ۰۲\\[1pt]- & \lr{AuthService.logout} & انتخاب خروج و نمایش پیام & ۰۳\\[1pt]\lr{List: findByOwner, insert} & \lr{ListService.createList} & دریافت نام و نمایش شناسه & ۰۴\\[1pt]\lr{List: findByOwner; Task: findByList} & \lr{ListService.viewLists} & نمایش شناسه، نام و شمارش یا پیام خالی & ۰۵\\[1pt]\lr{List: findById, delete; Task: findByList} & \lr{ListService.deleteList} & دریافت شناسه و نمایش نتیجه & ۰۶\\[1pt]\lr{List: findById; Task: insert} & \lr{TaskService.addTask} & گرفتن شناسه، عنوان، اولویت و تاریخ؛ بررسی قالب & ۰۷\\[1pt]\lr{List: findById; Task: findByList} & \lr{TaskService.viewTasks} & دریافت شناسه و نمایش جزئیات & ۰۸\\[1pt]\lr{Task: findById, replace; List: findById} & \lr{TaskService.editTask} & انتخاب شناسه و دریافت مقادیر جدید & ۰۹\\[1pt]\lr{Task: findById, replace; List: findById} & \lr{TaskService.changeStatus} & دریافت شناسه و وضعیت جدید & ۱۰\\[1pt]\lr{Task: findById, delete; List: findById} & \lr{TaskService.deleteTask} & تأیید \lr{y/n} پیش از حذف & ۱۱\\[1pt]\lr{List: findByOwner; Task: findByList} & \lr{TaskService.viewOverdue} & نمایش نتیجه مرتب و نام فهرست & ۱۲\\[1pt]
+\bottomrule
+\end{longtable}}
+\clearpage
+\section{قرارداد واسط‌های مخزن}
+تمام متدها در کد با \lr{Javadoc} مستند شده‌اند. ورودی‌ها باید از نوع درست و معتبر باشند. هیچ مخزنی در وضعیت عادی نتیجه خالی را به خطای دسترسی تبدیل نمی‌کند. شناسه‌های متعلق به دیگری در سطح سرویس کنترل می‌شوند.\par
+\begin{longtable}{p{0.292\linewidth}p{0.258\linewidth}p{0.360\linewidth}}
+\toprule
+\textbf{نتیجه موفق/خالی} & \textbf{پیش‌شرط} & \textbf{متد}\\ \midrule \endhead
+حساب یا \lr{Optional.empty} & نام کاربری نرمال‌شده & \lr{UserRepository. findByUsername}\\[3pt]حساب ثابت با شناسه جدید & نام یکتا و هش معتبر & \lr{UserRepository. insert}\\[3pt]فهرست یا \lr{Optional.empty} & شناسه & \lr{TodoListRepository. findById}\\[3pt]فهرست ثابت و مرتب، ممکن است خالی باشد & شناسه مالک & \lr{TodoListRepository. findByOwner}\\[3pt]فهرست جدید ثابت & مالک موجود، نام معتبر و یکتا & \lr{TodoListRepository. insert}\\[3pt]حذف فهرست & فهرست موجود و خالی (بررسی سرویس) & \lr{TodoListRepository. delete}\\[3pt]کار یا \lr{Optional.empty} & شناسه کار & \lr{TaskRepository. findById}\\[3pt]فهرست کارهای مرتب؛ ممکن است خالی & شناسه فهرست & \lr{TaskRepository. findByList}\\[3pt]کار انجام‌نشده با شناسه یکتا & فهرست موجود و مقادیر معتبر & \lr{TaskRepository. insert}\\[3pt]جایگزینی کامل کار & شناسه و فهرست ثابت؛ مقادیر معتبر & \lr{TaskRepository. replace}\\[3pt]حذف کار & کار موجود، مالکیت و تأیید & \lr{TaskRepository. delete}\\[3pt]
+\bottomrule
+\end{longtable}
+خطای ثبت یا دسترسی با \lr{DataAccessException} گزارش می‌شود. در عملیات ناموفق هیچ تغییر داده‌ای ثبت نمی‌گردد.\par
+برای هر واسط، پیاده‌سازی درون‌حافظه‌ای متناظر وجود دارد. همه شناسه‌های کارها با شمارنده مشترک مخزن کار ایجاد می‌شوند. مخزن تنها اشیای معتبر و تغییرناپذیر را بازمی‌گرداند. در شکست جست‌وجو، سرویس نباید ثبت داده جدید را ادامه دهد.\par
+\subsection{ردیابی داستان‌ها}
+شماره هر داستان در نام نمودار دامنه و نام آزمون پذیرش حفظ شده است. ارتباط شرایط پذیرش با مدل، سرویس و مخزن در بخش‌های ۱، ۳ و ۶ برقرار شده و نتایج تمام قواعد در بخش آزمون‌ها جمع‌بندی شده است.\par
+\clearpage
+\section{آزمون و مقایسه رفتار قبل و بعد}
+\begin{longtable}{p{0.441\linewidth}p{0.088\linewidth}p{0.088\linewidth}p{0.204\linewidth}p{0.088\linewidth}}
+\toprule
+\textbf{رفتار یکسان در دو نسخه} & \textbf{بعد} & \textbf{قبل} & \textbf{قابلیت} & \textbf{داستان}\\ \midrule \endhead
+ثبت معتبر؛ رد نام تکراری یا رمز نامعتبر؛ ذخیره هش & \lr{8} & \lr{8} & ثبت‌نام & ۰۱\\[3pt]ورود صحیح؛ رد رمز اشتباه و حفظ حالت مهمان & \lr{4} & \lr{4} & ورود & ۰۲\\[3pt]پاک شدن نشست؛ حفظ داده و رد عملیات بدون ورود & \lr{11} & \lr{11} & خروج & ۰۳\\[3pt]ثبت نام معتبر؛ رد طول یا نام تکراری برای همان مالک & \lr{5} & \lr{5} & ایجاد فهرست & ۰۴\\[3pt]نمایش فهرست، شمارش صفر و غیرصفر؛ پیام حالت خالی & \lr{4} & \lr{4} & مشاهده فهرست‌ها & ۰۵\\[3pt]حذف خالی؛ رد فهرست دارای کار در هر وضعیت & \lr{6} & \lr{6} & حذف فهرست & ۰۶\\[3pt]شناسه یکتا؛ پذیرش عنوان تکراری؛ رد فیلد یا مهلت نامعتبر & \lr{9} & \lr{9} & افزودن کار & ۰۷\\[3pt]نمایش همه فیلدها و بدون مهلت؛ پیام حالت خالی & \lr{4} & \lr{4} & مشاهده کارها & ۰۸\\[3pt]ویرایش معتبر و حذف مهلت؛ رد نامعتبر بدون تغییر و رد کار انجام‌شده & \lr{10} & \lr{10} & ویرایش کار & ۰۹\\[3pt]تغییر دوطرفه؛ رد وضعیت تکراری؛ به‌روزرسانی شمارش & \lr{7} & \lr{7} & تغییر وضعیت & ۱۰\\[3pt]حذف هر دو وضعیت با تأیید؛ حفظ کار هنگام انصراف & \lr{6} & \lr{6} & حذف کار & ۱۱\\[3pt]فقط کار متعلق به کاربر و عقب‌افتاده؛ ترتیب تاریخ و سپس شناسه & \lr{5} & \lr{5} & عقب‌افتاده‌ها & ۱۲\\[3pt]یکسان & \lr{8} & \lr{8} & رابط خط فرمان و نشست/پردازه & -\\[3pt]یکسان & \lr{87} & \lr{87} & جمع پذیرش & -\\[3pt]
+\bottomrule
+\end{longtable}
+\textbf{مجموع آزمون‌های نسخه نهایی: ۱۰۹ مورد (۸۷ پذیرش + ۲۲ قرارداد مخزن). خروجی دقیق آزمون پذیرش در دو نسخه با مقایسه خط‌به‌خط یکسان است.}\par
+مسیر نتایج قابل بازتولید: \lr{docs/tests/baseline.txt}، \lr{docs/tests/final.txt} و \lr{docs/tests/all-final.txt.}\par
+علاوه بر این، هر دو فایل اجرایی \lr{JAR} با ورودی یکسان \lr{cli-input.txt} اجرا شدند؛ دو خروجی واقعی \lr{cli-baseline.txt} و \lr{cli-final.txt} دقیقاً یکسان‌اند. این بررسی مستقل در شمار ۱۰۹ آزمون لحاظ نشده است. در هر دو خروجی، پس از پیام «تاریخ نامعتبر است»، عنوان \lr{Updated}، اولویت زیاد و وضعیت انجام‌نشده بدون تغییر مشاهده شدند؛ انصراف از حذف با پیام «حذف لغو شد» و تلاش بعدی برای حذف فهرست غیرخالی با پیام «فهرست خالی نیست» ثبت شد.\par
+\clearpage\subsection{ردیابی آزمون‌های پذیرش}
+نام‌های زیر از خروجی ثبت‌شده آزمون پذیرش استخراج شده‌اند. آزمون‌های مشترک رابط و پردازه در جدول مقایسه رفتار جداگانه شمرده شده‌اند.
+\begin{longtable}{p{.70\linewidth}p{.08\linewidth}p{.12\linewidth}}\toprule نام آزمون‌ها & تعداد & داستان\\\midrule\endhead
+\lr{blank username; blank password; seven characters; register trimmed username; registration leaves guest; duplicate normalized; exact eight characters; hash is salted, not plaintext} & 8 & \lr{US01}\\[3pt]\lr{unknown user; wrong password; failures remain guest; valid credentials} & 4 & \lr{US02}\\[3pt]\lr{logout closes session; guest US04; guest US05; guest US06; guest US07; guest US08; guest US09; guest US10; guest US11; guest US12; data retained and foreign attempts unchanged} & 11 & \lr{US03}\\[3pt]\lr{whitespace; 41 code points; boundaries and trimmed names; duplicate within owner; same list name different owner} & 5 & \lr{US04}\\[3pt]\lr{no lists; empty count zero; pending count; isolation} & 4 & \lr{US05}\\[3pt]\lr{delete empty; nonexistent; nonempty list; foreign list; completed still blocks deletion; after last task removed} & 6 & \lr{US06}\\[3pt]\lr{blank title; 81 code points; invalid priority; past deadline; missing list; IDs globally unique, duplicate titles allowed; title trimmed, pending and all fields; title boundary and optional deadline; foreign list} & 9 & \lr{US07}\\[3pt]\lr{empty list; missing list; list only contains own tasks; foreign list} & 4 & \lr{US08}\\[3pt]\lr{edit all fields; remove deadline; invalid date atomic; invalid priority atomic; invalid title atomic; exact fields unchanged after rejected edits; completed edit; completed task unchanged; foreign task; missing task} & 10 & \lr{US09}\\[3pt]\lr{complete and refresh pending count; duplicate done; reopen and refresh count; duplicate pending; invalid status; foreign task; missing task} & 7 & \lr{US10}\\[3pt]\lr{cancel deletion; foreign task; missing task; delete pending; delete completed; remove and update count} & 6 & \lr{US11}\\[3pt]\lr{no overdue today; earlier due date then ascending ID; list names; excludes today, undated and done; foreign overdue excluded} & 5 & \lr{US12}\\[3pt]\bottomrule\end{longtable}
+\subsection{آزمون‌های مرزی و قرارداد مخزن}
+آزمون‌ها علاوه بر مسیر موفق، موارد نامعتبر و مرزی را بررسی کرده‌اند: نام‌های تکراری پس از حذف فاصله، حداقل و حداکثر طول، رمز اشتباه، تاریخ نامعتبر، مهلت امروز، مالکیت فهرست و کار، داده بدون مهلت، حذف کار با هر وضعیت، انصراف از حذف، ویرایش نامعتبر و حفظ داده، حذف فهرست دارای کار انجام‌شده و ترتیب شناسه در مهلت برابر.\par
+آزمون قرارداد مخزن شامل درج و جست‌وجو، تفاوت نبود نتیجه و خطای دسترسی، عدم افشای نمایش داخلی و شکست عملیات جایگزینی/حذف است. برای اثبات تفاوت خطای دسترسی، مخزن جایگزین با خطای شبیه‌سازی‌شده به سرویس تزریق شد. نتیجه خطا در \lr{CLI} به‌صورت مستقل نمایش داده شد.\par
+\section{نمودارهای \lr{UML} نسخه نهایی}
+نمودارهای کلاس، شیء، فعالیت، کامپوننت و استقرار با ساختار کد نهایی منطبق‌اند. سه سناریوی توالی نیز ارائه شده‌اند. فایل‌های \lr{DOT} و \lr{SVG} در \lr{docs/uml} قابل ویرایش‌اند.\par
+\subsection{راهنمای نمادگذاری}
+در نمودار کلاس، علامت مثبت عضو عمومی و علامت منفی عضو خصوصی است. خط پیوسته رابطه ساختاری، پیکان خط‌چین وابستگی و مثلث توخالی خط‌چین تحقق واسط را نشان می‌دهد. تعدد یک به معنای دقیقاً یک و صفر تا چند به معنای مجموعه اختیاری است. در نمودار فعالیت، لوزی تصمیم و دایره توپر آغاز جریان است؛ در نمودار توالی، خط عمر عمودی و مستطیل باریک زمان اجرای عملیات است؛ خط پیوسته با سر پیکان پر فراخوانی همگام و خط‌چین پاسخ است. خط پیوسته با مثلث توخالی وراثت و خط‌چین با مثلث توخالی تحقق واسط است. لوزی ادغام مسیرهای انحصاری را یکی می‌کند، نه همگام‌سازی موازی. در نمودار استقرار، گره محیط اجرا و مصنوع نرم‌افزاری از هم متمایزند.
+\clearpage
+\subsection{نمودار کلاس - مدل دامنه}
+نمای کلاس‌ها و عملیات اصلی مدل نهایی؛ موجودیت‌ها با شناسه و مقادیر با مقدار خود شناسایی می‌شوند.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=.60\textheight,keepaspectratio]{figures/class-domain-entities.pdf}\captionof{figure}{کلاس‌های موجودیت و روابط شناسه‌ای}\label{fig:class-domain-entities}\par{\small هر فهرست دقیقاً یک مالک دارد و هر کار به یک فهرست تعلق دارد؛ دو انتهای رابطه به‌ترتیب یک و صفر تا چند هستند.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=.27\textheight,keepaspectratio]{figures/class-domain-values.pdf}\captionof{figure}{اشیای مقداری و انواع شمارشی}\label{fig:class-domain-values}\par{\small نوع فیلدهای نمودار موجودیت‌ها به این کلاس‌ها ارجاع می‌دهد؛ مهلت دارای مقدار اختیاری است.}\end{minipage}\par
+\clearpage
+\subsection{نمودار کلاس - قراردادها و پیاده‌سازی مخزن}
+برای خوانایی، وابستگی سرویس به هر واسط در نمای مستقل رسم شده است. تکرار نام کلاس در نماها به همان کلاس کد اشاره دارد. هر سه قرارداد خطای دسترسی مستقل از نتیجه خالی دارند.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=.68\textheight,keepaspectratio]{figures/class-repositories-1.pdf}\captionof{figure}{قرارداد حساب}\label{fig:class-repositories-1}\par{\small سرویس احراز هویت تنها به قرارداد حساب دسترسی دارد.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=.68\textheight,keepaspectratio]{figures/class-repositories-2.pdf}\captionof{figure}{قرارداد فهرست}\label{fig:class-repositories-2}\par{\small دو سرویس از واسط فهرست استفاده می‌کنند؛ پیاده‌سازی حافظه آن را محقق می‌کند.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=.68\textheight,keepaspectratio]{figures/class-repositories-3.pdf}\captionof{figure}{قرارداد کار}\label{fig:class-repositories-3}\par{\small سرویس‌ها به قرارداد کار وابسته‌اند؛ جایگزینی و حذف در همان قرارداد تعریف شده‌اند.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=.53\textheight,keepaspectratio]{figures/class-repositories-4.pdf}\captionof{figure}{قرارداد خطای دسترسی}\label{fig:class-repositories-4}\par{\small استثنای دسترسی با نتیجه خالی متفاوت است.}\end{minipage}\par
+\clearpage
+\subsection{نمودار کلاس - سرویس‌ها و راه‌اندازی}
+سازنده‌های سرویس‌ها واسط‌های مخزن را دریافت می‌کنند. کلاس \lr{Main} رابط کاربری را ایجاد می‌کند؛ \lr{AppContext} سرویس‌ها، مخزن‌ها، نشست و راهبرد هش را سیم‌کشی می‌کند. عملیات عمومی و چند عضو مهم داخلی نمایش داده شده‌اند؛ جزئیات کمکی در کد موجودند.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=.53\textheight,keepaspectratio]{figures/class-application-1.pdf}\captionof{figure}{راه‌اندازی و رابط}\label{fig:class-application-1}\par{\small نقطه ورود، رابط و بستر سرویس‌ها را ایجاد می‌کند.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=.53\textheight,keepaspectratio]{figures/class-application-2.pdf}\captionof{figure}{سیم‌کشی سرویس‌ها}\label{fig:class-application-2}\par{\small نشست و راهبرد هش فقط در نقطه راه‌اندازی ساخته می‌شوند.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=.53\textheight,keepaspectratio]{figures/class-application-3.pdf}\captionof{figure}{ارتباط رابط و سرویس‌ها}\label{fig:class-application-3}\par{\small رابط به سه سرویس وابسته است و مخزن را نمی‌شناسد.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=.53\textheight,keepaspectratio]{figures/class-application-4.pdf}\captionof{figure}{ایجاد مخزن‌های حافظه}\label{fig:class-application-4}\par{\small پیاده‌سازی‌های حافظه فقط در نقطه راه‌اندازی انتخاب می‌شوند.}\end{minipage}\par
+\clearpage
+\subsection{نمودار کلاس - سرویس‌ها، نشست و انواع خروجی}
+سه نمای مستقل سرویس‌ها؛ ارتباط با نشست، راهبرد هش و انواع خروجی. کلاس‌های تکرارشده در نماهای مختلف همان کلاس نسخه نهایی هستند.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=.68\textheight,keepaspectratio]{figures/class-services-1.pdf}\captionof{figure}{احراز هویت و راهبرد هش}\label{fig:class-services-1}\par{\small تحقق واسط هش مستقل از قواعد احراز هویت است.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=.68\textheight,keepaspectratio]{figures/class-services-2.pdf}\captionof{figure}{سرویس فهرست}\label{fig:class-services-2}\par{\small خلاصه فهرست شامل تعداد کارهای باقی‌مانده است.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=.68\textheight,keepaspectratio]{figures/class-services-3.pdf}\captionof{figure}{سرویس کار}\label{fig:class-services-3}\par{\small سرویس کار از نشست، ساعت و مخزن برای کنترل دسترسی و تاریخ استفاده می‌کند.}\end{minipage}\par
+\clearpage
+\subsection{کلاس‌های کمکی و استثناها}
+کلاس مشترک نرمال‌سازی متن از تکرار اعتبارسنجی جلوگیری می‌کند. دو نوع استثنا به صورت مستقل در رابط دریافت می‌شوند؛ خطای دسترسی به داده نباید با رد قاعده دامنه اشتباه شود.
+\begin{center}\LTRgraphic[width=\linewidth,height=.6\textheight,keepaspectratio]{figures/class-support.pdf}\captionof{figure}{کلاس‌های کمکی و وراثت استثناها}\label{fig:class-support}\end{center}
+\clearpage
+\subsection{نمودار شیء}
+نمونه معتبر از یک حساب، فهرست و دو کار با وضعیت‌های متفاوت. نام نمونه زیرخط‌دار، نوع نمونه و مقدار فیلدها نمایش داده شده‌اند.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=4.0in,keepaspectratio]{figures/object.pdf}\captionof{figure}{نمونه اشیای دامنه}\label{fig:object}\par{\small شناسه‌های پیوند با مقادیر مالک و فهرست سازگارند؛ مقدار هش عمداً نمایش داده نشده است.}\end{minipage}\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=.76\linewidth,height=2.1in,keepaspectratio]{figures/object-isolation.pdf}\captionof{figure}{نمونه جداسازی داده دو مالک}\label{fig:object-isolation}\par دو نمونه حساب و فهرست مستقل؛ نبود پیوند میان مالک و فهرست دیگری نشان می‌دهد مالکیت از شناسه مالک تعیین می‌شود.\end{minipage}\par
+\clearpage
+\subsection{نمودار فعالیت - ویرایش کار}
+مسیر موفق و مسیرهای رد درخواست با گره تصمیم، شرط نگهبان و پایان فعالیت نمایش داده شده‌اند. تغییر داده تنها پس از اعتبارسنجی انجام می‌شود.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=8.0in,keepaspectratio]{figures/activity-edit.pdf}\captionof{figure}{جریان فعالیت ویرایش کار}\label{fig:activity-edit}\par{\small مسیرهای خطا پیش از ثبت پایان می‌یابند؛ هر گره پایان، جریان همان سناریو را متوقف می‌کند.}\end{minipage}\par
+\clearpage\subsection{نمودار فعالیت - افزودن کار}
+انتخاب فهرست پیش از دریافت فیلدها بررسی می‌شود؛ سرویس پیش از درج دوباره مالکیت و اعتبار داده را می‌سنجد. خطای مخزن نیز به رابط کاربری منتقل می‌شود.
+\begin{center}\LTRgraphic[width=\linewidth,height=.70\textheight,keepaspectratio]{figures/activity-add.pdf}\captionof{figure}{فعالیت افزودن کار}\label{fig:activity-add}\end{center}
+ثبت فقط پس از اعتبارسنجی و بررسی دسترسی انجام می‌شود.\par
+\clearpage\subsection{نمودار فعالیت - حذف کار}
+انتخاب کار و مالکیت پیش از تأیید بررسی می‌شود. پاسخ نامعتبر رد می‌شود و انصراف داده را تغییر نمی‌دهد. خطای دسترسی مستقل از انصراف است.
+\begin{center}\LTRgraphic[width=\linewidth,height=.70\textheight,keepaspectratio]{figures/activity-delete.pdf}\captionof{figure}{فعالیت حذف کار}\label{fig:activity-delete}\end{center}
+پاسخ منفی، مسیر معتبر انصراف است؛ خطاها پیش از حذف پایان می‌یابند.\par
+\clearpage
+\subsection{نمودار کامپوننت}
+کامپوننت ارائه متدهای عمومی سرویس را فراخوانی می‌کند؛ سرویس از سه واسط مخزن استفاده می‌کند و کامپوننت دسترسی داده آن‌ها را پیاده‌سازی می‌کند. جهت وابستگی‌ها در نمودار مشخص است.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=8.0in,keepaspectratio]{figures/component.pdf}\captionof{figure}{وابستگی کامپوننت‌ها}\label{fig:component}\par{\small وابستگی از مصرف‌کننده به ارائه‌دهنده قرارداد است؛ رابط به مخزن مستقیم متصل نیست.}\end{minipage}\par
+\clearpage
+\subsection{نمودار استقرار}
+برنامه در یک رایانه و یک پردازه \lr{JVM} اجرا می‌شود. فایل \lr{todo.jar} در محیط اجرای جاوا قرار دارد و مخازن در حافظه ساخته می‌شوند. سرور یا پایگاه داده جداگانه وجود ندارد.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=3.65in,keepaspectratio]{figures/deployment.pdf}\captionof{figure}{استقرار برنامه در محیط جاوا}\label{fig:deployment}\par{\small فایل اجرایی در ماشین مجازی جاوا (\lr{JVM}) روی رایانه کاربر اجرا می‌شود؛ داده‌ها فقط در حافظه همان پردازه نگهداری می‌شوند.}\end{minipage}\par
+\clearpage
+\subsection{نمودار توالی (امتیازی) - ویرایش کار}
+انتخاب موفق کار انجام‌نشده، دریافت مقادیر جدید، کنترل دوباره دسترسی و سپس جایگزینی یک‌باره با حفظ شناسه. در این سناریو بازیابی اولیه موفق فرض شده است؛ فراخوانی‌های داخلی نشست و اعتبارسنجی برای تمرکز بر تعامل مخزن‌ها انتزاع شده‌اند. مسیرهای اعتبارسنجی نامعتبر و خطای ثبت جداگانه نمایش داده شده‌اند.\par
+\begin{minipage}{\linewidth}\centering\LTRgraphic[width=\linewidth,height=8.0in,keepaspectratio]{figures/sequence-edit.pdf}\captionof{figure}{توالی ویرایش کار}\label{fig:sequence-edit}\par{\small فراخوانی جایگزینی تنها در عملوند اعتبارسنجی موفق رخ می‌دهد؛ خطای ثبت و خطای اعتبارسنجی پاسخ‌های جدا هستند.}\end{minipage}\par
+\clearpage\subsection{نمودار توالی (امتیازی) - ورود موفق}
+این نمای مسیر موفق است؛ نام کاربری ناموجود یا رمز نادرست مانع ایجاد نشست می‌شود.
+\begin{center}\LTRgraphic[width=\linewidth,height=.70\textheight,keepaspectratio]{figures/sequence-login.pdf}\captionof{figure}{توالی ورود موفق}\label{fig:sequence-login}\end{center}
+پیام‌های پیوسته فراخوانی همگام و پیام‌های خط‌چین پاسخ را نشان می‌دهند. بدون تطبیق هش فراخوانی بازکردن نشست رخ نمی‌دهد.\par
+\clearpage\subsection{نمودار توالی (امتیازی) - افزودن کار موفق}
+این نمای مسیر موفق با فهرست متعلق به کاربر و مقادیر معتبر است. کنترل مالکیت در دو مرحله انجام می‌شود.
+\begin{center}\LTRgraphic[width=\linewidth,height=.70\textheight,keepaspectratio]{figures/sequence-add.pdf}\captionof{figure}{توالی افزودن کار موفق}\label{fig:sequence-add}\end{center}
+پس از انتخاب فهرست، دریافت فیلدها و کنترل دوباره دسترسی، شناسه کار از مخزن به رابط برمی‌گردد. فراخوانی‌های محلی اعتبارسنجی برای تمرکز بر تعامل میان اشیا حذف شده‌اند.\par
+
+\clearpage
+\section{مدیریت نسخه با \lr{Git}}
+هدف از مدیریت نسخه، حفظ تاریخچه هر مرحله، جداسازی تغییرات و امکان مقایسه نسخه اولیه با نسخه بازطراحی‌شده است. مخزن شخصی پروژه روی گیت‌هاب در نشانی زیر قرار دارد:\par
+{\scriptsize\lr{\url{https://github.com/MohammadrezaSheikholeslami84/Software-Engineering-ToDo-40213423}}}\par
+\subsection{روند شاخه‌بندی و ادغام}
+شاخه اصلی برای نسخه تحویلی و شاخه توسعه برای تجمیع مراحل در نظر گرفته شده است. در هر مرحله تغییرات مرتبط در شاخه اختصاصی نگهداری می‌شوند و پس از بررسی با درخواست ادغام (\lr{Pull Request}) به شاخه توسعه منتقل می‌شوند. این روش تفکیک تاریخچه طراحی، پیاده‌سازی اولیه، بازطراحی و مستندسازی را ممکن می‌کند.\par
+چهار درخواست اول در شاخه \lr{develop} ادغام شده‌اند؛ درخواست پنجم نیز برای تکمیل مستندات به همین شاخه ارسال شده است. لینک‌ها قابل پیگیری‌اند.
+\begin{longtable}{p{.30\linewidth}p{.44\linewidth}p{.15\linewidth}}
+\toprule
+\textbf{مرحله} & \textbf{شاخه مبدأ} & \textbf{درخواست}\\\midrule\endhead
+طراحی دامنه & \lr{feature/domain-design} & \lr{\href{https://github.com/MohammadrezaSheikholeslami84/Software-Engineering-ToDo-40213423/pull/1}{PR 1}}\\[4pt]
+پیاده‌سازی اولیه & \lr{feature/initial-implementation} & \lr{\href{https://github.com/MohammadrezaSheikholeslami84/Software-Engineering-ToDo-40213423/pull/2}{PR 2}}\\[4pt]
+بازطراحی معماری و آزمون & \lr{refactor/layered-architecture} & \lr{\href{https://github.com/MohammadrezaSheikholeslami84/Software-Engineering-ToDo-40213423/pull/3}{PR 3}}\\[4pt]
+نمودارها و مستندات & \lr{docs/uml-diagrams} & \lr{\href{https://github.com/MohammadrezaSheikholeslami84/Software-Engineering-ToDo-40213423/pull/4}{PR 4}}\\[4pt]
+گزارش و بازبینی نهایی & \lr{docs/final-report} & \lr{\href{https://github.com/MohammadrezaSheikholeslami84/Software-Engineering-ToDo-40213423/pull/5}{PR 5}}\\
+\bottomrule
+\end{longtable}
+\subsection{ثبت تغییرات مستقل}
+قالب تعیین‌شده برای پیام ثبت تغییرات شامل نوع تغییر، دونقطه و خلاصه انگلیسی با فعل امری است. خلاصه نباید بیش از ۷۲ نویسه باشد. نوع‌های مجاز در صورت پروژه عبارت‌اند از:\par
+\begin{center}\lr{\small\texttt{init | feat | fix | style | refactor | docs | test | chore}}\end{center}
+ثبت‌های اصلی زیر از تاریخچه واقعی مخزن آنلاین استخراج شده‌اند. پیام‌های مرحله‌ای با قالب مقرر سازگارند.
+\begin{longtable}{p{.72\linewidth}p{.19\linewidth}}
+\toprule\textbf{پیام ثبت تغییر} & \textbf{شناسه}\\\midrule\endhead
+\lr{docs: define requirements and model domain stories} & \lr{ef3687c}\\[4pt]
+\lr{feat: implement and verify initial CLI behavior} & \lr{ac76a4e}\\[4pt]
+\lr{refactor: isolate repository contracts and verify behavior} & \lr{3adf6f5}\\[4pt]
+\lr{docs: draw final UML views and document layer responsibilities} & \lr{74118da}\\[4pt]
+\lr{docs: finalize diagrams and verify behavioral evidence} & \lr{71383c0}\\
+\bottomrule\end{longtable}
+ثبت نخست مخزن با عنوان \lr{Initial commit} و شناسه \lr{562a8a8} ایجاد شده است؛ این پیام اولیه تنها استثنای قالب است و برای حفظ تاریخچه بازنویسی نشده است.
+\subsection{نسخه مبنا، بازطراحی و وضعیت انتشار}
+نسخه اولیه در ثبت \lr{ac76a4e} و بازطراحی در ثبت \lr{3adf6f5} مخزن گیت‌هاب قابل دسترسی‌اند. تمام ۲۳ فایل جاوای نسخه اولیه با نسخه مبنای آزمون‌ها تطبیق بایتی داده شدند. کد و آزمون نهایی نیز با شاخه توسعه پیش از تحویل یکسان‌اند. هر ۸۷ بررسی پذیرش و ۲۲ بررسی قرارداد مخزن مجدداً موفق بودند؛ خروجی واقعی خط فرمان قبل و بعد نیز یکسان است. روش بازتولید در \lr{docs/tests/comparison.md} آمده است.\par
+برای تکمیل تحویل، شاخه موجود \lr{docs/final-report} استفاده شد تا شاخه جدیدی ایجاد نشود. تغییرات مستقل نمودارها و شواهد در یک ثبت و گزارش کامل در ثبت جداگانه قرار می‌گیرند. درخواست \lr{\href{https://github.com/MohammadrezaSheikholeslami84/Software-Engineering-ToDo-40213423/pull/5}{PR 5}} مسیر ادغام مستندات به \lr{develop} و درخواست \lr{\href{https://github.com/MohammadrezaSheikholeslami84/Software-Engineering-ToDo-40213423/pull/6}{PR 6}} مسیر انتشار به \lr{main} است. نسخه نهایی از شاخه اصلی دریافت می‌شود؛ وضعیت و شناسه ادغام هر درخواست از لینک آن قابل مشاهده است. فایل‌های فشرده و خروجی ساخت جزو مخزن نیستند.
+\begin{center}
+\LTRgraphic[width=.96\linewidth,height=.49\textheight,keepaspectratio]{figures/branch-workflow.pdf}
+\captionof{figure}{گردش شاخه‌ها و درخواست‌های واقعی ادغام و انتشار}\label{fig:branch-workflow}
+\par{\small نمای شماتیک مسیر شاخه‌ها؛ شماره‌ها به درخواست‌های واقعی مخزن اشاره دارند. انتشار نهایی از توسعه به شاخه اصلی انجام می‌شود.}
+\end{center}
+\clearpage
+\section{تصمیم‌های طراحی}
+\textbf{۱. جداسازی رابط از قواعد کاربرد.} رابط خط فرمان فقط ورودی را می‌گیرد، قالب ورودی را بررسی می‌کند و نتیجه فراخوانی سرویس را نمایش می‌دهد. قواعد مالکیت، اعتبارسنجی و تغییر وضعیت در سرویس و مدل دامنه باقی می‌مانند؛ در نتیجه تغییر شیوه ارائه نیازمند بازنویسی قواعد کسب‌وکار نیست.\par
+\textbf{۲. کنترل دسترسی در مرز سرویس.} منوی مهمان فقط ثبت‌نام، ورود و پایان را نمایش می‌دهد. واردکردن مستقیم شماره عملیات محافظت‌شده نیز رد می‌شود. سرویس‌ها مستقل از رابط، نشست و مالکیت را بررسی می‌کنند. برای شناسه ناموجود و متعلق به دیگران یک پیام مشترک ارائه می‌شود تا اطلاعات حساب دیگران افشا نشود.\par
+\textbf{۳. اعتبارسنجی در اشیای مقداری.} نام کاربری، نام فهرست، عنوان و مهلت دارای نوع مستقل هستند. تابع مشترک نرمال‌سازی متن، فاصله‌های پیرامونی را حذف و طول را با تعداد نقاط کد یونیکد می‌سنجد؛ مقایسه نام‌ها نسبت به بزرگی حروف حساس است. قواعد ساخت اشیای معتبر در یک نقطه متمرکز می‌مانند.\par
+\textbf{۴. هویت پایدار و تغییرناپذیری.} حساب، فهرست و کار با شناسه شناسایی می‌شوند. رکوردهای تغییرناپذیر دامنه از تغییر مستقیم فیلدها جلوگیری می‌کنند. در ویرایش کار، همه مقادیر جدید ابتدا اعتبارسنجی و سپس شیء جایگزین با همان شناسه ساخته می‌شود؛ مخزن تنها پس از موفقیت کنترل‌ها به‌روزرسانی می‌شود.\par
+\textbf{۵. مالکیت و حذف فهرست.} مالک هر کار از طریق فهرست آن مشخص می‌شود. به دلیل منع حذف فهرست دارای کار (حتی انجام‌شده)، حذف آبشاری تعریف نشده است. شمارش کارهای باقی‌مانده از داده جاری محاسبه می‌شود تا با تغییر وضعیت یا حذف کار ناسازگار نشود.\par
+\textbf{۶. حفاظت از رمز عبور.} رمز با الگوریتم \lr{PBKDF2-HMAC-SHA256}، ۶۰۰ هزار تکرار، نمک تصادفی ۱۶ بایتی و کلید ۲۵۶ بیتی هش می‌شود. مقایسه هش با \lr{MessageDigest.isEqual} انجام می‌گیرد. رمز خام ذخیره نمی‌شود؛ راهبرد هش از طریق واسط مستقل به سرویس احراز هویت تزریق شده است.\par
+\textbf{۷. تصمیم‌های وابسته به تاریخ.} ساعت از سازنده به سرویس کار تزریق می‌شود تا مرز امروز در آزمون‌ها قابل کنترل باشد. مهلت برابر امروز قابل پذیرش است ولی کار عقب‌افتاده محسوب نمی‌شود. در اجرا، ساعت پیش‌فرض سیستم مبناست.\par
+\textbf{۸. ورودی و تأیید عملیات.} اولویت با اعداد ۱ تا ۳ و وضعیت با اعداد ۱ و ۲ انتخاب می‌شود؛ تاریخ میلادی به قالب \mbox{\lr{YYYY-MM-DD}} و ورودی خالی به معنی بدون مهلت است. در ویرایش، مجموعه مقادیر جایگزین دریافت می‌شود؛ برای حفظ عنوان یا اولویت باید مقدار سابق وارد شود. حذف کار تنها با پاسخ \lr{y} انجام می‌شود؛ پاسخ \lr{n} انصراف و پاسخ نامعتبر خطاست.\par
+\textbf{۹. قرارداد ذخیره‌سازی و خطا.} سرویس‌ها از طریق واسط مخزن به داده‌ها دسترسی دارند. نبود نتیجه با مقدار اختیاری خالی یا مجموعه خالی نشان داده می‌شود؛ خطای دسترسی با استثنای مستقل گزارش می‌شود. پیاده‌سازی درون‌حافظه‌ای در نقطه راه‌اندازی انتخاب می‌شود و به رابط وابسته نیست.\par
+\textbf{۱۰. سادگی اجرا و محدودیت‌ها.} برنامه به کتابخانه خارجی جاوا یا پایگاه داده نیاز ندارد. این انتخاب اجرای پروژه و مقایسه رفتار را ساده می‌کند، اما داده‌ها با بسته‌شدن برنامه از بین می‌روند. خروج از حساب فقط نشست را پاک می‌کند. ذخیره‌سازی پایدار و هم‌زمانی چند پردازه خارج از محدوده فعلی‌اند.
+\clearpage
+\section{راهنمای اجرا و ساختار پروژه}
+\subsection{پیش‌نیازها و اجرای برنامه}
+برای ساخت و اجرا، کیت توسعه جاوا (\lr{JDK}) نسخه ۱۷ یا بالاتر و ترمینال با رمزگذاری \lr{UTF-8} لازم است. از ریشه بسته پروژه، در لینوکس، مک یا \lr{Git Bash} ویندوز دستورهای زیر را اجرا کنید. دستور نخست نسخه اجرایی را می‌سازد؛ دستور دوم برنامه را آغاز می‌کند و دستور سوم آزمون‌ها را اجرا می‌کند.\par
+\begin{latin}\small
+\begin{verbatim}
+bash scripts/build.sh
+bash scripts/run.sh
+bash scripts/test.sh
+\end{verbatim}
+\end{latin}
+اسکریپت ساخت، کد جاوا را در پوشه \lr{build/classes} کامپایل می‌کند و فایل \lr{build/todo.jar} را ایجاد می‌کند. پس از ساخت می‌توان مستقیماً با دستور \lr{java -jar build/todo.jar} برنامه را اجرا کرد.\par
+برای اجرای بومی در \lr{PowerShell} ویندوز (بدون نیاز به محیط \lr{Bash}) از دستورهای زیر استفاده کنید.
+\begin{latin}\small
+\begin{verbatim}
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$source = Get-ChildItem src/main/java -Recurse -Filter *.java |
+          ForEach-Object FullName
+New-Item -ItemType Directory -Force build/classes | Out-Null
+javac --release 17 -encoding UTF-8 -d build/classes $source
+java -cp build/classes todo.app.Main
+\end{verbatim}
+\end{latin}
+فرمان‌های آزمون در ویندوز و جزئیات بازتولید مقایسه رفتار در فایل \lr{README.md} درج شده‌اند. برای دریافت نسخه تحویلی از شاخه اصلی مخزن، فرمان زیر را اجرا کنید.
+\begin{latin}\fontsize{9}{12}\selectfont
+\begin{verbatim}
+git clone \
+  https://github.com/MohammadrezaSheikholeslami84/Software-Engineering-ToDo-40213423.git
+cd Software-Engineering-ToDo-40213423
+\end{verbatim}
+\end{latin}
+\subsection{نمونه اجرای واقعی}
+در خروجی ثبت‌شده در آزمون مقایسه خط فرمان، پس از ورود، فهرست \lr{Audit} ساخته شد. با انتخاب مشاهده فهرست‌ها، شناسه و نام فهرست همراه با تعداد باقی‌مانده صفر نمایش داده شد. پس از افزودن و تغییر وضعیت کار، شمارش با داده واقعی به‌روز شد. این نمونه از فایل خروجی واقعی \lr{docs/tests/cli-final.txt} است؛ نسخه مبنا نیز همان متن خروجی را تولید کرده است.\par\textbf{گزیده خروجی مشاهده فهرست (برای خوانایی بازچینی شده):}\par
+شناسه: ۱؛ نام فهرست: \lr{Audit}؛ تعداد کارهای باقی‌مانده: صفر.\par
+\textbf{گزیده خروجی پس از ویرایش کار بدون مهلت:}\par
+شناسه: ۱؛ عنوان: \lr{Updated}؛ اولویت: زیاد؛ مهلت: ندارد؛ وضعیت: انجام‌نشده.\par
+
+\clearpage
+\subsection{ساختار پوشه‌ها و مسئولیت آن‌ها}
+\begin{longtable}{p{.50\linewidth}p{.41\linewidth}}
+\toprule\textbf{مسئولیت} & \textbf{مسیر}\\\midrule\endhead
+راه‌اندازی و سیم‌کشی وابستگی‌ها (کلاس‌های \lr{Main} و \lr{AppContext}) & \lr{src/main/java/todo/app/}\\[4pt]
+رابط خط فرمان، دریافت و نمایش داده & \lr{src/main/java/todo/cli/}\\[4pt]
+موجودیت‌ها و اشیای مقداری تغییرناپذیر & \lr{src/main/java/todo/model/}\\[4pt]
+سرویس‌های حساب، فهرست و کار، نشست و هش & \lr{src/main/java/todo/service/}\\[4pt]
+واسط‌های مخزن و استثنای دسترسی & \lr{src/main/java/todo/repository/}\\[4pt]
+پیاده‌سازی درون‌حافظه‌ای واسط‌ها & \lr{repository/memory/}\\[4pt]
+آزمون پذیرش و قرارداد مخزن & \lr{src/test/java/todo/}\\[4pt]
+منابع قابل ویرایش داستان‌ها و مدل دامنه & \lr{docs/domain/}\\[4pt]
+منابع اصلی نمودارهای \lr{UML} و خروجی‌های ترسیمی & \lr{docs/uml/}\\[4pt]
+منبع قابل ویرایش نمای گردش شاخه‌ها & \lr{docs/git/}\\[4pt]
+مستند معماری، قراردادها و مسئولیت هر داستان & \lr{docs/architecture.md}\\[4pt]
+خروجی آزمون‌ها و شواهد مقایسه دو نسخه & \lr{docs/tests/}\\[4pt]
+سورس و شکل‌های گزارش قابل کامپایل & \lr{docs/report/}\\[4pt]
+گزارش فارسی نهایی & \lr{docs/SW-Midterm-40213423.pdf}\\[4pt]
+اسکریپت‌های ساخت، اجرا، آزمون و تولید نمودارها & \lr{scripts/}\\
+\bottomrule
+\end{longtable}
+\subsection{اقلام تحویل}
+در ریشه پروژه، فایل \lr{README.md} شامل دستورهای اجرا، راهنمای ساختار پوشه‌ها و بازتولید نتایج است؛ فایل \lr{.gitignore} خروجی‌های ساخت و فایل‌های موقت را از تاریخچه کنار می‌گذارد. بسته پروژه شامل کد، آزمون‌ها، فایل‌های اصلی نمودارها، گزارش و سورس لاتک است. گزارش همراه لینک شاخه اصلی مخزن باید در سامانه درس تحویل شود.\par
+\subsection{جمع‌بندی}
+پیاده‌سازی اولیه و نسخه بازطراحی‌شده رفتار یکسانی در بررسی‌های پذیرش دارند. این نسخه شامل شواهد مقایسه، مدل‌ها و نمودارهای منطبق با کد، تصمیم‌های طراحی و راهنمای اجرای قابل بازتولید است.\par
+\end{document}

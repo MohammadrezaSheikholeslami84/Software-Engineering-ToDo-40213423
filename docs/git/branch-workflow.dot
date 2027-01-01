@@ -1,0 +1,22 @@
+digraph GitWorkflow {
+ graph [rankdir=LR,bgcolor="white",fontname="DejaVu Sans",nodesep=.26,ranksep=.38,pad=.14,splines=polyline];
+ node [shape=box,style="rounded,filled",fillcolor="#f1f4f6",color="#59636c",fontname="DejaVu Sans",fontcolor=black,fontsize=12,margin=".14,.09"];
+ edge [color="#525c66",fontname="DejaVu Sans",fontcolor=black,fontsize=10,arrowsize=.72];
+ I [label="main (initial)\n562a8a8",fillcolor="white"];
+ A [label="feature/domain-design\nef3687c"];
+ B [label="feature/initial-implementation\nac76a4e"];
+ C [label="refactor/layered-architecture\n3adf6f5"];
+ E [label="docs/uml-diagrams\n74118da"];
+ F [label="docs/final-report\n71383c0 + report"];
+ D [label="develop\nIntegration",fillcolor="#e6edf1"];
+ M [label="main\nFinal release",fillcolor="white"];
+ {rank=same; I; A; B; C; E; F;}
+ I -> A -> B -> C -> E -> F [style=invis,weight=100];
+ I -> D [label="initial base"];
+ A -> D [label="PR 1"];
+ B -> D [label="PR 2"];
+ C -> D [label="PR 3"];
+ E -> D [label="PR 4"];
+ F -> D [label="PR 5"];
+ D -> M [label="PR 6"];
+}

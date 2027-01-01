@@ -1,0 +1,14 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", nodesep=.35, ranksep=.48, splines=polyline];
+node [shape=record,fontname="DejaVu Sans",fontsize=11,color="#334155",style=filled,fillcolor="#f4f8fc"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#334155",arrowsize=.8];
+subgraph cluster_cli {
+label="TodoCli: service associations";fontname="DejaVu Sans";fontsize=13;color="#a4b7c8";style=rounded; margin=15;
+Cli2 [label="{TodoCli}"];
+A2 [label="{AuthService}"];
+L2 [label="{ListService}"];
+T2 [label="{TaskService}"];
+Cli2 -> {A2 L2 T2} [arrowhead=vee,headlabel="1"];
+}
+
+}

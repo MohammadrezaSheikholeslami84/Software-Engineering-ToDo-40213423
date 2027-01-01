@@ -3,7 +3,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf build/classes
 mkdir -p build/classes
-mapfile -d '' sources < <(find src/main/java -name '*.java' -print0)
+sources=()
+while IFS= read -r -d '' file; do
+    sources+=("$file")
+done < <(find src/main/java -name '*.java' -print0)
 if command -v javac >/dev/null 2>&1; then
     javac --release 17 -encoding UTF-8 -d build/classes "${sources[@]}"
 else

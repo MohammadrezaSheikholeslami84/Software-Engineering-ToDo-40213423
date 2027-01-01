@@ -1,0 +1,14 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", nodesep=.35, ranksep=.48, splines=polyline];
+node [shape=record,fontname="DejaVu Sans",fontsize=11,color="#334155",style=filled,fillcolor="#f4f8fc"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#334155",arrowsize=.8];
+subgraph cluster_task {
+label="Task access";fontname="DejaVu Sans";fontsize=13;color="#a4b7c8";style=rounded; margin=15;
+Lsvc2 [label="{ListService}"];
+Tsvc2 [label="{TaskService}"];
+T [label="{«interface» TaskRepository| |+ findById(id : long) : Optional\<Task\>\l+ findByList(listId : long) : List\<Task\>\l+ insert(listId : long, title : TaskTitle,\l   priority : Priority, date : Optional\<DueDate\>) : Task\l+ replace(updated : Task) : void\l+ delete(id : long) : void\l}"];
+MT [label="{InMemoryTaskRepository|- tasks : Map\<Long, Task\>\l- nextId : long\l|+ findById(id : long) : Optional\<Task\>\l+ findByList(listId : long) : List\<Task\>\l+ insert(listId : long, title : TaskTitle,\l   priority : Priority, date : Optional\<DueDate\>) : Task\l+ replace(updated : Task) : void\l+ delete(id : long) : void\l}"];
+Lsvc2 -> T [arrowhead=vee,headlabel="1"]; Tsvc2 -> T [arrowhead=vee,headlabel="1"]; T -> MT [dir=back,arrowtail=empty,style=dashed];
+}
+
+}

@@ -4,3 +4,17 @@ build/
 .vscode/
 *.log
 .DS_Store
+
+__pycache__/
+*.pyc
+
+# LaTeX build intermediates
+docs/report/*.aux
+docs/report/*.toc
+docs/report/*.out
+docs/report/*.log
+docs/report/report.pdf
+
+# Delivery archives
+*.zip
+*.jar

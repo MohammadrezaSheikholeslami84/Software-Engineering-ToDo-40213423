@@ -1,0 +1,14 @@
+digraph G {
+graph [rankdir=TB,bgcolor=white,nodesep=.4,ranksep=.5];
+node [shape=record, fontname="DejaVu Sans",fontsize=12,style=filled,fillcolor="#edf4fa",color="#334155"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#334155"];
+Runtime [label="RuntimeException (JDK)"];
+App [label="{AppException|+ AppException(message : String)\l}"];
+Data [label="{DataAccessException|+ DataAccessException(message : String)\l+ DataAccessException(message : String, cause : Throwable)\l}"];
+CLI [label="TodoCli"];
+Rules [label="{TextRules|- TextRules()\l~ normalized(raw : String, maximum : int, message : String) : String\l}"];
+Name [label="Username"]; List [label="ListName"]; Title [label="TaskTitle"];
+App -> Runtime [arrowhead=empty]; Data -> Runtime [arrowhead=empty];
+CLI -> App [style=dashed,arrowhead=vee,label="catches"]; CLI -> Data [style=dashed,arrowhead=vee,label="catches"];
+Name -> Rules [style=dashed,arrowhead=vee]; List -> Rules [style=dashed,arrowhead=vee]; Title -> Rules [style=dashed,arrowhead=vee]; Rules -> App [style=dashed,arrowhead=vee,label="throws"];
+}
