@@ -1,0 +1,13 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", nodesep=.35, ranksep=.48, splines=polyline];
+node [shape=record,fontname="DejaVu Sans",fontsize=11,color="#334155",style=filled,fillcolor="#f4f8fc"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#334155",arrowsize=.8];
+subgraph cluster_error {
+label="Common contract: access failure";fontname="DejaVu Sans";fontsize=13;color="#a4b7c8";style=rounded; margin=15;
+Error [label="{DataAccessException| |+ DataAccessException(message : String)\l+ DataAccessException(message : String, cause : Throwable)\l}"];
+Contract [shape=note,label="All three repository contracts may
+throw DataAccessException."];
+Contract -> Error [style=dotted,arrowhead=none];
+}
+
+}

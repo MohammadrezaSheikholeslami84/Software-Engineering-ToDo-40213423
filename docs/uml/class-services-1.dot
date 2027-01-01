@@ -1,0 +1,14 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", nodesep=.35, ranksep=.48, splines=polyline];
+node [shape=record,fontname="DejaVu Sans",fontsize=11,color="#334155",style=filled,fillcolor="#f4f8fc"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#334155",arrowsize=.8];
+subgraph cluster_auth {
+label="Authentication";fontname="DejaVu Sans";fontsize=13;color="#a4b7c8";style=rounded; margin=15;
+Auth [label="{AuthService|- users : UserRepository\l- session : Session\l- hasher : PasswordHashing\l|+ AuthService(users : UserRepository, session : Session,\l   hasher : PasswordHashing)\l+ register(username : String, password : String) : long\l+ login(username : String, password : String) : void\l+ logout() : void\l+ authenticated() : boolean\l}"];
+Session [label="{Session|- userId : Long\l|+ authenticated() : boolean\l+ currentUserId() : OptionalLong\l+ requireUserId() : long\l~ open(id : long) : void\l~ close() : void\l}"];
+Hash [label="{«interface» PasswordHashing| |+ hash(password : String) : PasswordHash\l+ matches(password : String, hash : PasswordHash) : boolean\l}"];
+Hasher [label="{PasswordHasher|- random : SecureRandom\l|+ hash(password : String) : PasswordHash\l+ matches(password : String, hash : PasswordHash) : boolean\l}"];
+Auth -> Session [arrowhead=vee,headlabel="1"]; Auth -> Hash [arrowhead=vee,headlabel="1"]; Hasher -> Hash [style=dashed,arrowhead=empty]; {rank=same;Auth;Hasher;}
+}
+
+}
