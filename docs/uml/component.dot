@@ -1,0 +1,18 @@
+digraph Components {
+graph [rankdir=TB,bgcolor="white",nodesep=.45,ranksep=.5];
+node [shape=component,style=filled,fillcolor="#edf4fa",fontname="DejaVu Sans",fontsize=11,color="#334155"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#334155"];
+cli [label="«component»\nPresentation / TodoCli"];
+svc [label="«component»\nApplication Services\nAuth / List / Task"];
+domain [label="«component»\nDomain Model"];
+data [label="«component»\nIn-memory Data Access"];
+root [label="«component»\nBootstrap / AppContext"];
+api [shape=ellipse,label="Service API",fillcolor="white"];
+ur [shape=ellipse,label="UserRepository",fillcolor="white"];lr [shape=ellipse,label="TodoListRepository",fillcolor="white"];tr [shape=ellipse,label="TaskRepository",fillcolor="white"];
+cli -> api [style=dashed,label="uses"];api -> svc [dir=none,label="provided by"];
+svc -> ur [style=dashed,label="requires"];svc -> lr [style=dashed];svc -> tr [style=dashed];
+ur -> data [dir=none,label="provided by"];lr -> data [dir=none];tr -> data [dir=none];
+svc -> domain [style=dashed,label="uses"];data -> domain [style=dashed,label="uses"];
+root -> cli [style=dashed,label="creates"];root -> svc [style=dashed];root -> data [style=dashed,label="wires"];
+{rank=same; ur;lr;tr}
+}

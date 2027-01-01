@@ -1,0 +1,26 @@
+digraph Activity {
+graph [rankdir=TB,bgcolor=white,nodesep=.32,ranksep=.28];
+node [shape=box,style="rounded,filled",fillcolor="#f0f5fa",color="#334155",fontname="DejaVu Sans",fontsize=13];
+edge [fontname="DejaVu Sans",fontsize=11,color="#334155"];
+start [shape=circle,label="",width=.16,height=.16,style=filled,fillcolor="#172b3b",fixedsize=true];
+end [shape=doublecircle,label="",width=.22,height=.22,style=filled,fillcolor="#172b3b",fixedsize=true];
+input [label="CLI: select Edit"];
+session [shape=diamond,label="Authenticated?"];
+id [label="CLI: read task ID"];
+lookup [label="TaskService: find task and owning list"];
+owned [shape=diamond,label="Owned task\nexists and pending?"];
+fields [label="CLI: read title, priority, deadline"];
+format [shape=diamond,label="Input format valid?"];
+verify [label="TaskService: recheck ownership and status;\nvalidate all new fields"];
+valid [shape=diamond,label="All values valid?"];
+replace [label="Task: construct immutable replacement"];
+save [label="TaskRepository: replace task"];
+stored [shape=diamond,label="Write successful?"];
+success [label="CLI: display success"];
+error [label="CLI: display rejection\n(no data changes)",fillcolor="#fff3ef"];
+start -> input -> session;session -> id [label="[yes]"];session -> error [label="[no]",constraint=false];
+id -> lookup -> owned;owned -> fields [label="[yes]"];owned -> error [label="[no]",constraint=false];
+fields -> format;format -> verify [label="[yes]"];format -> error [label="[no]",constraint=false];
+verify -> valid;valid -> replace [label="[yes]"];valid -> error [label="[no]",constraint=false];replace -> save -> stored;stored -> success [label="[yes]"];stored -> error [label="[no]"];
+{rank=same;success;error;} success -> end;error -> end;
+}

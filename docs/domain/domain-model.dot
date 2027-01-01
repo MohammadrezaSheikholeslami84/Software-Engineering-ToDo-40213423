@@ -4,7 +4,7 @@ node [shape=record, fontname="DejaVu Sans", fontsize=11, color="#34516a", style=
 edge [fontname="DejaVu Sans",fontsize=10,color="#334155"];
 User [label="{«entity» User|- id : long\l- username : Username\l- passwordHash : PasswordHash\l|+ id() : long\l+ username() : Username\l+ passwordHash() : PasswordHash\l}"];
 List [label="{«entity» TodoList|- id : long\l- ownerId : long\l- name : ListName\l|+ id() : long\l+ ownerId() : long\l+ name() : ListName\l}"];
-Task [label="{«entity» Task|- id : long\l- listId : long\l- title : TaskTitle\l- priority : Priority\l- dueDate : Optional(DueDate)\l- status : TaskStatus\l|+ edit(title, priority, dueDate) : Task\l+ changeStatus(status) : Task\l+ isOverdue(today : LocalDate) : boolean\l}"];
+Task [label="{«entity» Task|- id : long\l- listId : long\l- title : TaskTitle\l- priority : Priority\l- dueDate : Optional(DueDate)\l- status : TaskStatus\l|+ id() : long\l+ listId() : long\l+ title() : TaskTitle\l+ priority() : Priority\l+ dueDate() : Optional(DueDate)\l+ status() : TaskStatus\l+ edit(title : TaskTitle, priority : Priority,\l   dueDate : Optional(DueDate)) : Task\l+ changeStatus(status : TaskStatus) : Task\l+ isOverdue(today : LocalDate) : boolean\l}"];
 Username [label="{«value object» Username|- value : String\l|+ value() : String\l}"];
 PasswordHash [label="{«value object» PasswordHash|- encoded : String\l|+ encoded() : String\l}"];
 ListName [label="{«value object» ListName|- value : String\l|+ value() : String\l}"];
