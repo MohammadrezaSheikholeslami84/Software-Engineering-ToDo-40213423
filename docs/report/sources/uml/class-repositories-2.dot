@@ -1,0 +1,14 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", nodesep=.35, ranksep=.48, splines=polyline];
+node [shape=record,fontname="DejaVu Sans",fontsize=11,color="#334155",style=filled,fillcolor="#f4f8fc"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#334155",arrowsize=.8];
+subgraph cluster_list {
+label="List access";fontname="DejaVu Sans";fontsize=13;color="#a4b7c8";style=rounded; margin=15;
+Lsvc [label="{ListService}"];
+Tsvc [label="{TaskService}"];
+L [label="{«interface» TodoListRepository| |+ findById(id : long) : Optional\<TodoList\>\l+ findByOwner(ownerId : long) : List\<TodoList\>\l+ insert(ownerId : long, name : ListName) : TodoList\l+ delete(id : long) : void\l}"];
+ML [label="{InMemoryTodoListRepository|- lists : Map\<Long, TodoList\>\l- nextId : long\l|+ findById(id : long) : Optional\<TodoList\>\l+ findByOwner(ownerId : long) : List\<TodoList\>\l+ insert(ownerId : long, name : ListName) : TodoList\l+ delete(id : long) : void\l}"];
+Lsvc -> L [arrowhead=vee,headlabel="1"]; Tsvc -> L [arrowhead=vee,headlabel="1"]; L -> ML [dir=back,arrowtail=empty,style=dashed];
+}
+
+}

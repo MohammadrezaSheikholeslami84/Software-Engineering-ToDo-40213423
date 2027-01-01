@@ -1,0 +1,13 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", nodesep=.35, ranksep=.48, splines=polyline];
+node [shape=record,fontname="DejaVu Sans",fontsize=11,color="#334155",style=filled,fillcolor="#f4f8fc"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#334155",arrowsize=.8];
+subgraph cluster_root {
+label="Bootstrap and presentation";fontname="DejaVu Sans";fontsize=13;color="#a4b7c8";style=rounded; margin=15;
+Main [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#f4f8fc"><TR><TD>Main</TD></TR><HR/><TR><TD ALIGN="LEFT">- Main()<BR/><U>+ main(args : String[]) : void</U></TD></TR></TABLE>>];
+Ctx [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#f4f8fc"><TR><TD>«record» AppContext</TD></TR><HR/><TR><TD ALIGN="LEFT">- auth : AuthService<BR/>- lists : ListService<BR/>- tasks : TaskService</TD></TR><HR/><TR><TD ALIGN="LEFT"><U>+ create(clock : Clock) : AppContext</U><BR/>+ auth() : AuthService<BR/>+ lists() : ListService<BR/>+ tasks() : TaskService</TD></TR></TABLE>>];
+CLI [label="{TodoCli|- auth : AuthService\l- lists : ListService\l- tasks : TaskService\l- input : Scanner\l- output : PrintWriter\l|+ TodoCli(auth : AuthService, lists : ListService,\l   tasks : TaskService, input : Scanner,\l   output : PrintWriter)\l+ run() : void\l- execute(command : String) : void\l- showMenu() : void\l}"];
+Main -> Ctx [style=dashed,label="«create»",arrowhead=vee];Main -> CLI [style=dashed,label="«create»",arrowhead=vee];
+}
+
+}

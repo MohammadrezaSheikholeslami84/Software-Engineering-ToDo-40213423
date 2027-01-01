@@ -1,0 +1,13 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", nodesep=.35, ranksep=.48, splines=polyline];
+node [shape=record,fontname="DejaVu Sans",fontsize=11,color="#334155",style=filled,fillcolor="#f4f8fc"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#334155",arrowsize=.8];
+subgraph cluster_task {
+label="Task use cases";fontname="DejaVu Sans";fontsize=13;color="#a4b7c8";style=rounded; margin=15;
+Task [label="{TaskService|- lists : TodoListRepository\l- tasks : TaskRepository\l- session : Session\l- clock : Clock\l|+ TaskService(lists : TodoListRepository, tasks : TaskRepository,\l   session : Session, clock : Clock)\l+ verifyListAccess(listId : long) : void\l+ selectTask(taskId : long) : Task\l+ selectEditableTask(taskId : long) : Task\l+ addTask(listId : long, title : String,\l   priority : Priority, date : Optional\<DueDate\>) : long\l+ viewTasks(listId : long) : List\<Task\>\l+ editTask(taskId : long, title : String,\l   priority : Priority, date : Optional\<DueDate\>) : void\l+ changeStatus(taskId : long, status : TaskStatus) : void\l+ deleteTask(taskId : long, confirmed : boolean) : boolean\l+ viewOverdue() : List\<OverdueTask\>\l}"];
+Overdue [label="{OverdueTask|- task : Task\l- listName : String\l|+ task() : Task\l+ listName() : String\l}"];
+S3 [label="{Session}"];
+Task -> S3 [arrowhead=vee,headlabel="1"]; Task -> Overdue [style=dashed,arrowhead=vee,label="returns"];
+}
+
+}

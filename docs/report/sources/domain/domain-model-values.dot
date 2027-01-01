@@ -1,0 +1,16 @@
+digraph Domain {
+graph [rankdir=TB, bgcolor="white", nodesep=.35, ranksep=.55];
+node [shape=record, fontname="DejaVu Sans", fontsize=11, color="#34516a", style=filled, fillcolor="#f5f8fc"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#334155",labeldistance=1.45,labelangle=28];
+Username [label="{«value object» Username|- value : String\l|+ value() : String\l}"];
+PasswordHash [label="{«value object» PasswordHash|- encoded : String\l|+ encoded() : String\l}"];
+ListName [label="{«value object» ListName|- value : String\l|+ value() : String\l}"];
+TaskTitle [label="{«value object» TaskTitle|- value : String\l|+ value() : String\l}"];
+DueDate [label="{«value object» DueDate|- value : LocalDate\l|+ value() : LocalDate\l+ validate(today : LocalDate) : void\l}"];
+Priority [label="{«enumeration» Priority|LOW\lMEDIUM\lHIGH\l}"];
+Status [label="{«enumeration» TaskStatus|PENDING\lDONE\l}"];
+{rank=same;Username;PasswordHash;}
+{rank=same;ListName;TaskTitle;}
+{rank=same;DueDate;Priority;Status;}
+Username -> ListName -> DueDate [style=invis]; PasswordHash -> TaskTitle -> Status [style=invis];
+}
