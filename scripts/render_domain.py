@@ -1,34 +1,31 @@
-"""Generate one independent, editable SVG per domain scenario.
-Each actor is drawn once; each step has its own document work object.
-"""
+"""Generate independent editable SVG domain stories from structured scenarios."""
 import json
+import textwrap
 from pathlib import Path
 from xml.sax.saxutils import escape
-root=Path(__file__).resolve().parents[1]
-folder=root/'docs/domain'
+
+folder=Path(__file__).resolve().parents[1]/'docs/domain'
 for s in json.loads((folder/'stories.json').read_text()):
-    steps=s['steps']; h=100+len(steps)*96
+    steps=s['steps']
+    h=68+len(steps)*100
     def t(x,y,txt,size=16,weight='normal'):
         return f'<text x="{x}" y="{y}" text-anchor="middle" font-family="DejaVu Sans" font-size="{size}" font-weight="{weight}" fill="#15283a">{escape(txt)}</text>'
-    out=[f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{h}" viewBox="0 0 1000 {h}"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#334155"/></marker></defs><rect x="1" y="1" width="998" height="{h-2}" rx="14" fill="white" stroke="#b6c6d6"/>',t(500,29,'US'+s['id']+' — '+s['title'],19,'bold')]
-    cy=h/2
-    # Person icon; software actor icon.
-    out += [f'<circle cx="100" cy="{cy-18}" r="12" fill="none" stroke="#173d61" stroke-width="3"/><path d="M76 {cy+15} Q76 {cy-1} 100 {cy-1} Q124 {cy-1} 124 {cy+15} Z" fill="none" stroke="#173d61" stroke-width="3"/>', t(100,cy+38,s['role'],15,'bold'),
-            f'<rect x="866" y="{cy-33}" width="68" height="44" rx="3" fill="none" stroke="#173d61" stroke-width="3"/><path d="M854 {cy+20} H946 L934 {cy+11} H866 Z" fill="none" stroke="#173d61" stroke-width="3"/>',t(900,cy+38,'ToDo system',15,'bold')]
+    out=[f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{h}" viewBox="0 0 880 {h}"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#334155"/></marker></defs><rect x="1" y="1" width="878" height="{h-2}" rx="14" fill="white" stroke="#b6c6d6"/>',t(440,29,'US'+s['id']+' — '+s['title'],21,'bold')]
+    cy=(h+50)/2
+    # Actor roles appear only once. The human and software actor have distinct icons.
+    out += [f'<circle cx="74" cy="{cy-18}" r="12" fill="none" stroke="#173d61" stroke-width="3"/><path d="M50 {cy+15} Q50 {cy-1} 74 {cy-1} Q98 {cy-1} 98 {cy+15} Z" fill="none" stroke="#173d61" stroke-width="3"/>', t(74,cy+38,s['role'],16,'bold'),
+            f'<rect x="772" y="{cy-31}" width="68" height="44" rx="3" fill="none" stroke="#173d61" stroke-width="3"/><path d="M760 {cy+22} H852 L840 {cy+13} H772 Z" fill="none" stroke="#173d61" stroke-width="3"/>',t(806,cy+42,'ToDo system',16,'bold')]
     for i,(actor,verb,obj) in enumerate(steps,1):
-        y=85+(i-1)*96
-        left=actor!='System'; ax=130 if left else 854
-        end=370 if left else 630
-        start=145 if left else 855
-        bend=270 if left else 730
-        # Arrow begins at actual role; target is a separate document for each activity.
-        out += [f'<path d="M{ax} {cy} L{bend} {y} H{end}" stroke="#334155" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/>',
-                f'<circle cx="{(bend+end)/2}" cy="{y-15}" r="12" stroke="#173d61" fill="white"/>',t((bend+end)/2,y-11,str(i),12,'bold'),t((bend+end)/2,y+20,verb,12),
-                f'<path d="M479 {y-24} H508 L521 {y-11} V{y+14} H479 Z M508 {y-24} V{y-11} H521 M487 {y-2} H513 M487 {y+5} H513" stroke="#173d61" stroke-width="2" fill="#f1f5f9"/>',
-                f'<rect x="373" y="{y+22}" width="254" height="42" rx="6" fill="#eef4f8" stroke="#d3e2ed"/>']
-        # Word wrap object names without overlap.
-        import textwrap
-        for j,line in enumerate(textwrap.wrap(obj,29)):
-            out.append(t(500,y+39+j*15,line,13))
+        y=82+(i-1)*100
+        left=actor!='System'
+        ax=105 if left else 760; bend=165 if left else 715; end=282 if left else 598; mid=(bend+end)/2
+        # The arrow lands on the boundary of the work object; the number denotes the activity.
+        out += [f'<path d="M{ax} {cy} L{bend} {y} H{end}" stroke="#334155" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>',
+                f'<circle cx="{mid}" cy="{y-15}" r="12" stroke="#173d61" fill="white"/>',t(mid,y-10,str(i),14,'bold'),t(mid,y+21,verb,15),
+                f'<rect x="282" y="{y-34}" width="316" height="68" rx="7" fill="#eef4f8" stroke="#90a8bd" stroke-width="1.3"/>',
+                f'<path d="M297 {y-20} H320 L331 {y-9} V{y+20} H297 Z M320 {y-20} V{y-9} H331 M304 {y-1} H324 M304 {y+8} H324" stroke="#173d61" stroke-width="2" fill="white"/>']
+        lines=textwrap.wrap(obj,28)
+        for j,line in enumerate(lines):
+            out.append(t(464,y+5+(j-(len(lines)-1)/2)*18,line,16))
     out.append('</svg>')
-    (folder/('US'+s['id']+'.svg')).write_text(''.join(out))
+    (folder/('US'+s['id']+'.svg')).write_text(''.join(out)+'\n')

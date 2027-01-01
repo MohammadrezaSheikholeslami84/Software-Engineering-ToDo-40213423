@@ -1,0 +1,22 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", nodesep=.35, ranksep=.55];
+node [shape=record,fontname="DejaVu Sans",fontsize=10,color="#334155",style=filled,fillcolor="#f4f8fc"];
+edge [fontname="DejaVu Sans",fontsize=9,color="#334155",arrowsize=.8];
+Main [label="{Main| |+ main(args : String[]) : void (static)\l}"];
+Ctx [label="{AppContext|- auth : AuthService\l- lists : ListService\l- tasks : TaskService\l|+ create(clock : Clock) : AppContext (static)\l}"];
+CLI [label="{TodoCli|- auth : AuthService\l- lists : ListService\l- tasks : TaskService\l- input : Scanner\l- output : PrintWriter\l|+ run() : void\l- execute(command : String) : void\l- showMenu() : void\l}"];
+Auth [label="{AuthService|- users : UserRepository\l- session : Session\l- hasher : PasswordHashing\l|+ register(username : String, password : String) : long\l+ login(username : String, password : String) : void\l+ logout() : void\l+ authenticated() : boolean\l}"];
+List [label="{ListService|- lists : TodoListRepository\l- tasks : TaskRepository\l- session : Session\l|+ createList(name : String) : long\l+ viewLists() : List(ListSummary)\l+ deleteList(listId : long) : void\l}"];
+Task [label="{TaskService|- lists : TodoListRepository\l- tasks : TaskRepository\l- session : Session\l- clock : Clock\l|+ verifyListAccess(listId : long) : void\l+ selectTask(taskId : long) : Task\l+ selectEditableTask(taskId : long) : Task\l+ addTask(listId : long, title : String,\l   priority : Priority, date : Optional(DueDate)) : long\l+ viewTasks(listId : long) : List(Task)\l+ editTask(taskId : long, title : String,\l   priority : Priority, date : Optional(DueDate)) : void\l+ changeStatus(taskId : long, status : TaskStatus) : void\l+ deleteTask(taskId : long, confirmed : boolean) : boolean\l+ viewOverdue() : List(OverdueTask)\l}"];
+Session [label="{Session|- userId : Long\l|+ authenticated() : boolean\l+ currentUserId() : OptionalLong\l+ requireUserId() : long\l~ open(id : long) : void\l~ close() : void\l}"];
+Hash [label="{«interface» PasswordHashing| |+ hash(password : String) : PasswordHash\l+ matches(password : String, hash : PasswordHash) : boolean\l}"];
+Hasher [label="{PasswordHasher|- random : SecureRandom\l|+ hash(password : String) : PasswordHash\l+ matches(password : String, hash : PasswordHash) : boolean\l}"];
+Summary [label="{ListSummary|- id : long\l- name : String\l- pendingCount : long\l|+ id() : long\l+ name() : String\l+ pendingCount() : long\l}"];
+Overdue [label="{OverdueTask|- task : Task\l- listName : String\l|+ task() : Task\l+ listName() : String\l}"];
+List -> Summary [style=dashed,label="returns"];Task -> Overdue [style=dashed,label="returns"];
+Main -> Ctx [style=dashed,label="creates"];Main -> CLI [style=dashed,label="creates"];
+Ctx -> Auth;Ctx -> List;Ctx -> Task;CLI -> Auth;CLI -> List;CLI -> Task;
+Auth -> Session;List -> Session;Task -> Session;
+Auth -> Hash;Hasher -> Hash [style=dashed,arrowhead=empty];
+{rank=same; Auth; List; Task;}
+}

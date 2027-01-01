@@ -1,0 +1,15 @@
+digraph Deployment {
+graph [rankdir=TB,bgcolor="white",nodesep=.4,ranksep=.45];
+node [fontname="DejaVu Sans",fontsize=12,color="#334155",shape=box,style=filled,fillcolor="#f1f5f9"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#334155"];
+subgraph cluster_device { label="«device»  User computer";fontname="DejaVu Sans";fontsize=14;color="#34516a";style=rounded;
+subgraph cluster_os { label="«executionEnvironment» Operating system";fontname="DejaVu Sans";color="#809bb1";style=rounded;
+terminal [label="Terminal / console",shape=box3d];
+subgraph cluster_jvm {label="«executionEnvironment» JVM (Java 17+)";fontname="DejaVu Sans";color="#809bb1";style=rounded;
+jar [label="«artifact»\ntodo.jar",shape=note];
+ram [label="Runtime objects in heap:\nInMemoryUserRepository\nInMemoryTodoListRepository\nInMemoryTaskRepository\nSession",shape=box];
+jar -> ram [label="instantiates"];
+}
+terminal -> jar [dir=both,label="stdin / stdout"];
+}}
+}

@@ -1,0 +1,18 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", nodesep=.28, ranksep=.65];
+node [shape=record,fontname="DejaVu Sans",fontsize=10,color="#334155",style=filled,fillcolor="#f4f8fc"];
+edge [fontname="DejaVu Sans",fontsize=9,color="#334155",arrowsize=.8];
+Auth [label="{AuthService|- users : UserRepository\l}"];
+List [label="{ListService|- lists : TodoListRepository\l- tasks : TaskRepository\l}"];
+Task [label="{TaskService|- lists : TodoListRepository\l- tasks : TaskRepository\l}"];
+U [label="{«interface» UserRepository|+ findByUsername(username : Username) : Optional(User)\l+ insert(username : Username, hash : PasswordHash) : User\l}"];
+L [label="{«interface» TodoListRepository|+ findById(id : long) : Optional(TodoList)\l+ findByOwner(ownerId : long) : List(TodoList)\l+ insert(ownerId : long, name : ListName) : TodoList\l+ delete(id : long) : void\l}"];
+T [label="{«interface» TaskRepository|+ findById(id : long) : Optional(Task)\l+ findByList(listId : long) : List(Task)\l+ insert(listId : long, title : TaskTitle,\l   priority : Priority, date : Optional(DueDate)) : Task\l+ replace(updated : Task) : void\l+ delete(id : long) : void\l}"];
+MU [label="{InMemoryUserRepository|- users : Map(Long, User)\l- nextId : long\l|+ findByUsername(username : Username) : Optional(User)\l+ insert(username : Username, hash : PasswordHash) : User\l}"];
+ML [label="{InMemoryTodoListRepository|- lists : Map(Long, TodoList)\l- nextId : long\l|+ findById(id : long) : Optional(TodoList)\l+ findByOwner(ownerId : long) : List(TodoList)\l+ insert(ownerId : long, name : ListName) : TodoList\l+ delete(id : long) : void\l}"];
+MT [label="{InMemoryTaskRepository|- tasks : Map(Long, Task)\l- nextId : long\l|+ findById(id : long) : Optional(Task)\l+ findByList(listId : long) : List(Task)\l+ insert(listId, title, priority, date) : Task\l+ replace(updated : Task) : void\l+ delete(id : long) : void\l}"];
+Auth -> U;List -> L;List -> T;Task -> L;Task -> T;
+MU -> U [style=dashed,arrowhead=empty,constraint=false];ML -> L [style=dashed,arrowhead=empty,constraint=false];MT -> T [style=dashed,arrowhead=empty,constraint=false]; U -> MU [style=invis]; L -> ML [style=invis]; T -> MT [style=invis];
+{rank=same;U;L;T;} {rank=same;MU;ML;MT;} {rank=same;Auth;List;Task;}
+
+}
