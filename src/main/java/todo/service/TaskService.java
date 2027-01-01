@@ -12,14 +12,18 @@ import todo.model.Task;
 import todo.model.TaskStatus;
 import todo.model.TaskTitle;
 import todo.model.TodoList;
+import todo.repository.TodoListRepository;
+import todo.repository.TaskRepository;
 
 public final class TaskService {
-    private final MemoryData data;
+    private final TodoListRepository lists;
+    private final TaskRepository tasks;
     private final Session session;
     private final Clock clock;
 
-    public TaskService(MemoryData data, Session session, Clock clock) {
-        this.data = data;
+    public TaskService(TodoListRepository lists, TaskRepository tasks, Session session, Clock clock) {
+        this.lists = lists;
+        this.tasks = tasks;
         this.session = session;
         this.clock = clock;
     }
@@ -46,14 +50,13 @@ public final class TaskService {
         requireOwnedList(listId);
         TaskTitle title = new TaskTitle(rawTitle);
         validateFields(priority, date);
-        Task task = new Task(data.nextTaskId++, listId, title, priority, date, TaskStatus.PENDING);
-        data.tasks.put(task.id(), task);
+        Task task = tasks.insert(listId, title, priority, date);
         return task.id();
     }
 
     public List<Task> viewTasks(long listId) {
         requireOwnedList(listId);
-        return data.tasks.values().stream().filter(task -> task.listId() == listId).toList();
+        return tasks.findByList(listId);
     }
 
     public void editTask(long taskId, String rawTitle, Priority priority, Optional<DueDate> date) {
@@ -61,12 +64,12 @@ public final class TaskService {
         TaskTitle title = new TaskTitle(rawTitle);
         validateFields(priority, date);
         Task updated = task.edit(title, priority, date);
-        data.tasks.put(taskId, updated);
+        tasks.replace(updated);
     }
 
     public void changeStatus(long taskId, TaskStatus status) {
         Task task = requireOwnedTask(taskId);
-        data.tasks.put(taskId, task.changeStatus(status));
+        tasks.replace(task.changeStatus(status));
     }
 
     public boolean deleteTask(long taskId, boolean confirmed) {
@@ -74,37 +77,31 @@ public final class TaskService {
         if (!confirmed) {
             return false;
         }
-        data.tasks.remove(taskId);
+        tasks.delete(taskId);
         return true;
     }
 
     public List<OverdueTask> viewOverdue() {
         long userId = session.requireUserId();
         LocalDate today = LocalDate.now(clock);
-        return data.tasks.values().stream()
-                .filter(task -> data.lists.get(task.listId()).ownerId() == userId)
-                .filter(task -> task.isOverdue(today))
-                .sorted(Comparator.comparing((Task task) -> task.dueDate().orElseThrow().value())
-                        .thenComparingLong(Task::id))
-                .map(task -> new OverdueTask(task, data.lists.get(task.listId()).name().value()))
+        return lists.findByOwner(userId).stream()
+                .flatMap(list -> tasks.findByList(list.id()).stream()
+                        .filter(task -> task.isOverdue(today))
+                        .map(task -> new OverdueTask(task, list.name().value())))
+                .sorted(Comparator.comparing((OverdueTask item) -> item.task().dueDate().orElseThrow().value())
+                        .thenComparingLong(item -> item.task().id()))
                 .toList();
     }
 
     private TodoList requireOwnedList(long listId) {
         long userId = session.requireUserId();
-        TodoList list = data.lists.get(listId);
-        if (list == null || list.ownerId() != userId) {
-            throw new AppException("مورد یافت نشد");
-        }
-        return list;
+        return lists.findById(listId).filter(list -> list.ownerId() == userId)
+                .orElseThrow(() -> new AppException("مورد یافت نشد"));
     }
 
     private Task requireOwnedTask(long taskId) {
         session.requireUserId();
-        Task task = data.tasks.get(taskId);
-        if (task == null) {
-            throw new AppException("مورد یافت نشد");
-        }
+        Task task = tasks.findById(taskId).orElseThrow(() -> new AppException("مورد یافت نشد"));
         requireOwnedList(task.listId());
         return task;
     }

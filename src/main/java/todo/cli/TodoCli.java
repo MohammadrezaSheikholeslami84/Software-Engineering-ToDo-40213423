@@ -12,6 +12,7 @@ import todo.model.DueDate;
 import todo.model.Priority;
 import todo.model.Task;
 import todo.model.TaskStatus;
+import todo.repository.DataAccessException;
 import todo.service.AuthService;
 import todo.service.ListService;
 import todo.service.TaskService;
@@ -48,6 +49,8 @@ public final class TodoCli {
                 execute(command);
             } catch (AppException exception) {
                 output.println(exception.getMessage());
+            } catch (DataAccessException exception) {
+                output.println("خطا در دسترسی به داده‌ها؛ عملیات انجام نشد");
             } catch (EndOfInput exception) {
                 break;
             }

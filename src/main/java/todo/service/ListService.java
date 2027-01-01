@@ -5,46 +5,45 @@ import todo.model.AppException;
 import todo.model.ListName;
 import todo.model.TaskStatus;
 import todo.model.TodoList;
+import todo.repository.TodoListRepository;
+import todo.repository.TaskRepository;
 
 public final class ListService {
-    private final MemoryData data;
+    private final TodoListRepository lists;
+    private final TaskRepository tasks;
     private final Session session;
 
-    public ListService(MemoryData data, Session session) {
-        this.data = data;
+    public ListService(TodoListRepository lists, TaskRepository tasks, Session session) {
+        this.lists = lists;
+        this.tasks = tasks;
         this.session = session;
     }
 
     public long createList(String rawName) {
         long userId = session.requireUserId();
         ListName name = new ListName(rawName);
-        if (data.lists.values().stream()
-                .anyMatch(list -> list.ownerId() == userId && list.name().equals(name))) {
+        if (lists.findByOwner(userId).stream().anyMatch(list -> list.name().equals(name))) {
             throw new AppException("نام فهرست تکراری است");
         }
-        TodoList list = new TodoList(data.nextListId++, userId, name);
-        data.lists.put(list.id(), list);
+        TodoList list = lists.insert(userId, name);
         return list.id();
     }
 
     public List<ListSummary> viewLists() {
         long userId = session.requireUserId();
-        return data.lists.values().stream().filter(list -> list.ownerId() == userId)
+        return lists.findByOwner(userId).stream()
                 .map(list -> new ListSummary(list.id(), list.name().value(),
-                        data.tasks.values().stream().filter(task -> task.listId() == list.id()
-                                && task.status() == TaskStatus.PENDING).count()))
+                        tasks.findByList(list.id()).stream().filter(task -> task.status() == TaskStatus.PENDING).count()))
                 .toList();
     }
 
     public void deleteList(long listId) {
         long userId = session.requireUserId();
-        TodoList list = data.lists.get(listId);
-        if (list == null || list.ownerId() != userId) {
-            throw new AppException("مورد یافت نشد");
-        }
-        if (data.tasks.values().stream().anyMatch(task -> task.listId() == listId)) {
+        lists.findById(listId).filter(list -> list.ownerId() == userId)
+                .orElseThrow(() -> new AppException("مورد یافت نشد"));
+        if (!tasks.findByList(listId).isEmpty()) {
             throw new AppException("فهرست خالی نیست");
         }
-        data.lists.remove(listId);
+        lists.delete(listId);
     }
 }

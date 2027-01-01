@@ -3,14 +3,15 @@ package todo.service;
 import todo.model.AppException;
 import todo.model.User;
 import todo.model.Username;
+import todo.repository.UserRepository;
 
 public final class AuthService {
-    private final MemoryData data;
+    private final UserRepository users;
     private final Session session;
-    private final PasswordHasher hasher;
+    private final PasswordHashing hasher;
 
-    public AuthService(MemoryData data, Session session, PasswordHasher hasher) {
-        this.data = data;
+    public AuthService(UserRepository users, Session session, PasswordHashing hasher) {
+        this.users = users;
         this.session = session;
         this.hasher = hasher;
     }
@@ -19,12 +20,11 @@ public final class AuthService {
         requireGuest();
         Username username = new Username(rawUsername);
         validatePassword(password);
-        if (data.users.values().stream().anyMatch(user -> user.username().equals(username))) {
+        if (users.findByUsername(username).isPresent()) {
             throw new AppException("نام کاربری تکراری است");
         }
         var hash = hasher.hash(password);
-        User user = new User(data.nextUserId++, username, hash);
-        data.users.put(user.id(), user);
+        User user = users.insert(username, hash);
         return user.id();
     }
 
@@ -34,9 +34,7 @@ public final class AuthService {
             throw invalidCredentials();
         }
         Username username = new Username(rawUsername);
-        User user = data.users.values().stream()
-                .filter(candidate -> candidate.username().equals(username))
-                .findFirst().orElseThrow(this::invalidCredentials);
+        User user = users.findByUsername(username).orElseThrow(this::invalidCredentials);
         if (!hasher.matches(password, user.passwordHash())) {
             throw invalidCredentials();
         }

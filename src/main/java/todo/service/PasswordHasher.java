@@ -10,12 +10,13 @@ import javax.crypto.spec.PBEKeySpec;
 import todo.model.PasswordHash;
 
 /** Salted PBKDF2-HMAC-SHA256 using the JDK, no external library required. */
-public final class PasswordHasher {
+public final class PasswordHasher implements PasswordHashing {
     private static final int ITERATIONS = 600_000;
     private static final int KEY_BITS = 256;
     private static final int SALT_BYTES = 16;
     private final SecureRandom random = new SecureRandom();
 
+    @Override
     public PasswordHash hash(String password) {
         byte[] salt = new byte[SALT_BYTES];
         random.nextBytes(salt);
@@ -25,6 +26,7 @@ public final class PasswordHasher {
                 + Base64.getEncoder().encodeToString(key));
     }
 
+    @Override
     public boolean matches(String password, PasswordHash hash) {
         if (password == null) {
             return false;
