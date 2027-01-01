@@ -1,0 +1,15 @@
+digraph G { graph [rankdir=TB,bgcolor=white,nodesep=.25,ranksep=.28]; node [shape=box,style="rounded,filled",fillcolor="#edf4fa",color="#334155",fontname="DejaVu Sans",fontsize=13]; edge [fontname="DejaVu Sans",fontsize=11,color="#334155"]; start [shape=circle,label="",width=.16,height=.16,fixedsize=true,fillcolor="#172b3b",style=filled];
+a0[label="CLI: select Add task"]; start->a0;
+d0[shape=diamond,label="Authenticated?"]; a0->d0; e0[label="Show login required",fillcolor="#fff3ef"]; z0[shape=doublecircle,label="",width=.22,height=.22,fixedsize=true,style=filled,fillcolor="#172b3b"]; d0->e0[label="[no]"]; e0->z0; {rank=same; d0;e0;z0;}
+a1[label="CLI: read list ID"]; d0->a1 [label="[yes]"];
+d1[shape=diamond,label="Valid ID?"]; a1->d1; e1[label="Show invalid ID",fillcolor="#fff3ef"]; z1[shape=doublecircle,label="",width=.22,height=.22,fixedsize=true,style=filled,fillcolor="#172b3b"]; d1->e1[label="[no]"]; e1->z1; {rank=same; d1;e1;z1;}
+a2[label="TaskService: verifyListAccess"]; d1->a2 [label="[yes]"];
+d2[shape=diamond,label="Owned list found?"]; a2->d2; e2[label="Show not found / access error",fillcolor="#fff3ef"]; z2[shape=doublecircle,label="",width=.22,height=.22,fixedsize=true,style=filled,fillcolor="#172b3b"]; d2->e2[label="[no]"]; e2->z2; {rank=same; d2;e2;z2;}
+a3[label="CLI: read title, priority, date"]; d2->a3 [label="[yes]"];
+d3[shape=diamond,label="Input format valid?"]; a3->d3; e3[label="Show invalid input",fillcolor="#fff3ef"]; z3[shape=doublecircle,label="",width=.22,height=.22,fixedsize=true,style=filled,fillcolor="#172b3b"]; d3->e3[label="[no]"]; e3->z3; {rank=same; d3;e3;z3;}
+a4[label="TaskService: recheck access; validate fields"]; d3->a4 [label="[yes]"];
+d4[shape=diamond,label="All checks pass?"]; a4->d4; e4[label="Show validation / access error",fillcolor="#fff3ef"]; z4[shape=doublecircle,label="",width=.22,height=.22,fixedsize=true,style=filled,fillcolor="#172b3b"]; d4->e4[label="[no]"]; e4->z4; {rank=same; d4;e4;z4;}
+a5[label="TaskRepository: insert"]; d4->a5 [label="[yes]"];
+d5[shape=diamond,label="Write successful?"]; a5->d5; e5[label="Show access failure",fillcolor="#fff3ef"]; z5[shape=doublecircle,label="",width=.22,height=.22,fixedsize=true,style=filled,fillcolor="#172b3b"]; d5->e5[label="[no]"]; e5->z5; {rank=same; d5;e5;z5;}
+a6[label="CLI: display new task ID"]; d5->a6 [label="[yes]"];
+finish [shape=doublecircle,label="",width=.22,height=.22,fixedsize=true,style=filled,fillcolor="#172b3b"]; a6->finish; }

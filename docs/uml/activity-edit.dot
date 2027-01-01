@@ -7,7 +7,8 @@ end [shape=doublecircle,label="",width=.22,height=.22,style=filled,fillcolor="#1
 input [label="CLI: select Edit"];
 session [shape=diamond,label="Authenticated?"];
 id [label="CLI: read task ID"];
-lookup [label="TaskService: find task and owning list"];
+idformat [shape=diamond,label="ID format valid?"];
+lookup [label="TaskService: find task and owning list\n(if found); reject access failure"];
 owned [shape=diamond,label="Owned task\nexists and pending?"];
 fields [label="CLI: read title, priority, deadline"];
 format [shape=diamond,label="Input format valid?"];
@@ -17,10 +18,27 @@ replace [label="Task: construct immutable replacement"];
 save [label="TaskRepository: replace task"];
 stored [shape=diamond,label="Write successful?"];
 success [label="CLI: display success"];
-error [label="CLI: display rejection\n(no data changes)",fillcolor="#fff3ef"];
-start -> input -> session;session -> id [label="[yes]"];session -> error [label="[no]",constraint=false];
-id -> lookup -> owned;owned -> fields [label="[yes]"];owned -> error [label="[no]",constraint=false];
-fields -> format;format -> verify [label="[yes]"];format -> error [label="[no]",constraint=false];
-verify -> valid;valid -> replace [label="[yes]"];valid -> error [label="[no]",constraint=false];replace -> save -> stored;stored -> success [label="[yes]"];stored -> error [label="[no]"];
-{rank=same;success;error;} success -> end;error -> end;
+start -> input -> session;
+session -> id [label="[yes]"];
+id -> idformat; idformat -> lookup [label="[yes]"]; lookup -> owned; owned -> fields [label="[yes]"];
+fields -> format; format -> verify [label="[yes]"]; verify -> valid; valid -> replace [label="[yes]"];
+replace -> save -> stored; stored -> success [label="[yes]"]; success -> end;
+err1 [label="CLI: Not authenticated\n(no data changes)",fillcolor="#fff3ef"];
+end1 [shape=doublecircle,label="",width=.22,height=.22,style=filled,fillcolor="#172b3b",fixedsize=true];
+session -> err1 [label="[no]"]; err1 -> end1; {rank=same;session;err1;end1;}
+err2 [label="CLI: Invalid ID\n(no data changes)",fillcolor="#fff3ef"];
+end2 [shape=doublecircle,label="",width=.22,height=.22,style=filled,fillcolor="#172b3b",fixedsize=true];
+idformat -> err2 [label="[no]"]; err2 -> end2; {rank=same;idformat;err2;end2;}
+err3 [label="CLI: Not found / completed / access error\n(no data changes)",fillcolor="#fff3ef"];
+end3 [shape=doublecircle,label="",width=.22,height=.22,style=filled,fillcolor="#172b3b",fixedsize=true];
+owned -> err3 [label="[no]"]; err3 -> end3; {rank=same;owned;err3;end3;}
+err4 [label="CLI: Invalid input format\n(no data changes)",fillcolor="#fff3ef"];
+end4 [shape=doublecircle,label="",width=.22,height=.22,style=filled,fillcolor="#172b3b",fixedsize=true];
+format -> err4 [label="[no]"]; err4 -> end4; {rank=same;format;err4;end4;}
+err5 [label="CLI: Invalid value or access\n(no data changes)",fillcolor="#fff3ef"];
+end5 [shape=doublecircle,label="",width=.22,height=.22,style=filled,fillcolor="#172b3b",fixedsize=true];
+valid -> err5 [label="[no]"]; err5 -> end5; {rank=same;valid;err5;end5;}
+err6 [label="CLI: Write failure\n(no data changes)",fillcolor="#fff3ef"];
+end6 [shape=doublecircle,label="",width=.22,height=.22,style=filled,fillcolor="#172b3b",fixedsize=true];
+stored -> err6 [label="[no]"]; err6 -> end6; {rank=same;stored;err6;end6;}
 }

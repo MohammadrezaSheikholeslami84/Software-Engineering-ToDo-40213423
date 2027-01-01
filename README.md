@@ -49,10 +49,13 @@ src/main/java/todo/
   repository/          contracts and DataAccessException
     memory/            in-memory implementations
 src/test/java/todo/     acceptance and repository contract tests
-docs/domain/            requirements, domain model, 37 independent stories
+docs/domain/            requirements, domain model, 38 independent stories
 docs/uml/               editable DOT/SVG UML sources, rendered SVG
-docs/tests/             genuine before/after test logs and comparison
+docs/git/               editable schematic of verified GitHub branch workflow
+docs/tests/             before/after test logs, CLI transcripts and comparison
 docs/architecture.md    per-story responsibilities, repository contracts, SOLID
+docs/SW-Midterm-40213423.pdf  Persian midterm report
+docs/report/             editable LaTeX source and vector PDF figures
 scripts/                build/run/test and diagram generators
 ```
 
@@ -61,7 +64,23 @@ The initial implementation (before repository extraction) is preserved on
 [`feature/initial-implementation`](https://github.com/MohammadrezaSheikholeslami84/Software-Engineering-ToDo-40213423/tree/feature/initial-implementation).
 Both versions pass the same 87 acceptance checks; the output logs are identical.
 The final version also passes 22 repository contract checks, totaling 109 checks.
+The executable JARs were additionally compared with the same CLI input: the actual
+transcripts in docs/tests/cli-baseline.txt and docs/tests/cli-final.txt are identical.
+Use `java -jar build/todo.jar < docs/tests/cli-input.txt` to reproduce the final transcript.
 
+The domain-story generator requires Pillow and DejaVu Sans.
 The original graphical sources are under docs/domain and docs/uml.
 Render Graphviz files with `dot -Tsvg input.dot -o output.svg`.
-Run `python scripts/render_domain.py` and `python scripts/render_sequence.py` to regenerate the respective SVGs.
+Run `python scripts/render_domain.py`, `python scripts/render_sequence.py`, `python scripts/render_component.py`, and `python scripts/render_deployment.py` to regenerate the respective SVGs.
+
+## Final report
+[Persian midterm report (PDF)](docs/SW-Midterm-40213423.pdf), including all domain stories,
+requirements, UML diagrams and before/after test evidence. To regenerate the report, install XeLaTeX (TeX Live with Babel Persian),
+B Nazanin, Liberation Sans and Liberation Mono, and Python with PyMuPDF. Run `python scripts/build_report.py`.
+All vector artwork and editable original DOT/SVG sources are included.
+New sequence diagrams may be edited as SVG directly; Graphviz diagrams have DOT sources.
+
+The repeated behavioral comparison uses baseline commit
+[`ac76a4e`](https://github.com/MohammadrezaSheikholeslami84/Software-Engineering-ToDo-40213423/commit/ac76a4e2ff86c50e1bd8f8ac4956b414f9a06a78) from the published initial implementation. The 23 Java source blobs match the locally tested baseline byte for byte.
+Use the final `AcceptanceTests.java` against that source to reproduce the acceptance logs; see [comparison and reproduction](docs/tests/comparison.md).
+The repository contains source code, editable diagrams, the report and test evidence; generated build outputs and ZIP archives are excluded.

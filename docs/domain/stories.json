@@ -6,18 +6,21 @@
     "steps": [
       [
         "Guest",
-        "provides",
-        "Credentials"
+        "enters",
+        "New username and password",
+        "System"
       ],
       [
         "System",
         "creates",
-        "Account with hashed password"
+        "Account with hashed password",
+        null
       ],
       [
         "System",
-        "announces",
-        "Registration success"
+        "displays",
+        "New account identifier",
+        "Guest"
       ]
     ]
   },
@@ -28,13 +31,15 @@
     "steps": [
       [
         "Guest",
-        "provides",
-        "Incomplete credentials"
+        "enters",
+        "Incomplete registration details",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Required-field error"
+        "displays",
+        "Required-field message; no account",
+        "Guest"
       ]
     ]
   },
@@ -45,13 +50,15 @@
     "steps": [
       [
         "Guest",
-        "provides",
-        "Short password"
+        "enters",
+        "Username and password under 8 characters",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Minimum-length error"
+        "displays",
+        "Minimum-length message; no account",
+        "Guest"
       ]
     ]
   },
@@ -62,13 +69,15 @@
     "steps": [
       [
         "Guest",
-        "chooses",
-        "Existing trimmed username"
+        "enters",
+        "Username matching an existing normalized name",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Duplicate username error"
+        "displays",
+        "Duplicate username message; no account",
+        "Guest"
       ]
     ]
   },
@@ -79,18 +88,27 @@
     "steps": [
       [
         "Guest",
-        "provides",
-        "Credentials"
+        "enters",
+        "Account credentials",
+        "System"
       ],
       [
         "System",
         "verifies",
-        "Account credentials"
+        "Stored account credentials",
+        null
       ],
       [
         "System",
-        "establishes",
-        "Authenticated session"
+        "opens",
+        "Authenticated session",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "Signed-in menu",
+        "Guest"
       ]
     ]
   },
@@ -101,13 +119,15 @@
     "steps": [
       [
         "Guest",
-        "provides",
-        "Incorrect credentials"
+        "enters",
+        "Incorrect account credentials",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Login error; guest remains"
+        "displays",
+        "Invalid credentials; remains guest",
+        "Guest"
       ]
     ]
   },
@@ -118,18 +138,21 @@
     "steps": [
       [
         "User",
-        "ends",
-        "Authenticated session"
+        "chooses",
+        "Sign-out option",
+        "System"
       ],
       [
         "System",
-        "clears",
-        "Session"
+        "closes",
+        "Authenticated session",
+        null
       ],
       [
         "System",
-        "announces",
-        "Logout success"
+        "displays",
+        "Guest menu; account data retained",
+        "User"
       ]
     ]
   },
@@ -140,13 +163,15 @@
     "steps": [
       [
         "Guest",
-        "requests",
-        "Protected operation (US04–12)"
+        "chooses",
+        "Protected list or task operation",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Login required; data unchanged"
+        "displays",
+        "Sign-in required; data unchanged",
+        "Guest"
       ]
     ]
   },
@@ -157,18 +182,21 @@
     "steps": [
       [
         "User",
-        "chooses",
-        "List name"
+        "enters",
+        "New list name",
+        "System"
       ],
       [
         "System",
         "creates",
-        "Owned list"
+        "Owned list",
+        null
       ],
       [
         "System",
-        "announces",
-        "Created list ID"
+        "displays",
+        "New list identifier",
+        "User"
       ]
     ]
   },
@@ -179,13 +207,15 @@
     "steps": [
       [
         "User",
-        "provides",
-        "Empty or overlong name"
+        "enters",
+        "Empty or overlong list name",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Length error"
+        "displays",
+        "List name length message; no list created",
+        "User"
       ]
     ]
   },
@@ -196,13 +226,15 @@
     "steps": [
       [
         "User",
-        "chooses",
-        "Existing own list name"
+        "enters",
+        "Name already used by this user",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Duplicate name error"
+        "displays",
+        "Duplicate list name message; no list created",
+        "User"
       ]
     ]
   },
@@ -212,14 +244,22 @@
     "role": "User",
     "steps": [
       [
-        "System",
-        "displays",
-        "Own list summaries and pending counts"
+        "User",
+        "opens",
+        "My lists option",
+        "System"
       ],
       [
-        "User",
-        "views",
-        "List summaries"
+        "System",
+        "collects",
+        "Owned lists and pending counts",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "List identifiers, names and counts (including zero)",
+        "User"
       ]
     ]
   },
@@ -229,14 +269,16 @@
     "role": "User",
     "steps": [
       [
-        "System",
-        "displays",
-        "No lists message"
+        "User",
+        "opens",
+        "My lists option",
+        "System"
       ],
       [
-        "User",
-        "views",
-        "Empty result"
+        "System",
+        "displays",
+        "No lists message",
+        "User"
       ]
     ]
   },
@@ -248,17 +290,20 @@
       [
         "User",
         "selects",
-        "Empty owned list"
+        "Empty owned list identifier",
+        "System"
       ],
       [
         "System",
         "removes",
-        "List"
+        "Empty list",
+        null
       ],
       [
         "System",
-        "announces",
-        "Deletion success"
+        "displays",
+        "List deletion confirmation",
+        "User"
       ]
     ]
   },
@@ -270,31 +315,56 @@
       [
         "User",
         "selects",
-        "Nonempty list (any status)"
+        "Identifier of list containing any task",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "List is not empty"
+        "displays",
+        "List not empty; list retained",
+        "User"
       ]
     ]
   },
   {
     "id": "06b",
-    "title": "Reject unavailable ID (shared)",
+    "title": "Reject unavailable list identifier (shared)",
     "role": "User",
     "steps": [
       [
         "User",
         "selects",
-        "Missing or foreign list/task ID"
+        "Unavailable list identifier",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Not found; no data change"
+        "displays",
+        "Not found; list data unchanged",
+        "User"
       ]
-    ]
+    ],
+    "annotation": "Missing and foreign list identifiers are indistinguishable; applies to US06–08."
+  },
+  {
+    "id": "06c",
+    "title": "Reject unavailable task identifier (shared)",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Unavailable task identifier",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Not found; task data unchanged",
+        "User"
+      ]
+    ],
+    "annotation": "Missing and foreign task identifiers are indistinguishable; applies to US09–11."
   },
   {
     "id": "07",
@@ -304,24 +374,29 @@
       [
         "User",
         "selects",
-        "Owned list"
+        "Owned list identifier",
+        "System"
       ],
       [
         "User",
-        "provides",
-        "Title, priority, optional due date"
+        "enters",
+        "Title, priority and valid deadline",
+        "System"
       ],
       [
         "System",
         "creates",
-        "Pending task with unique ID"
+        "Pending task with unique identifier",
+        null
       ],
       [
         "System",
-        "announces",
-        "Created task ID"
+        "displays",
+        "New task identifier",
+        "User"
       ]
-    ]
+    ],
+    "annotation": "Duplicate titles in a list are allowed; task identifiers remain unique."
   },
   {
     "id": "07a",
@@ -330,13 +405,21 @@
     "steps": [
       [
         "User",
-        "provides",
-        "Blank or overlong title"
+        "selects",
+        "Owned list identifier",
+        "System"
+      ],
+      [
+        "User",
+        "enters",
+        "Blank or overlong title; other values valid",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Title error"
+        "displays",
+        "Title validation message; no task created",
+        "User"
       ]
     ]
   },
@@ -347,30 +430,46 @@
     "steps": [
       [
         "User",
-        "provides",
-        "Invalid priority"
+        "selects",
+        "Owned list identifier",
+        "System"
+      ],
+      [
+        "User",
+        "enters",
+        "Title and invalid priority",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Priority error"
+        "displays",
+        "Priority validation message; no task created",
+        "User"
       ]
     ]
   },
   {
     "id": "07c",
-    "title": "Reject invalid deadline",
+    "title": "Reject invalid Gregorian date",
     "role": "User",
     "steps": [
       [
         "User",
-        "provides",
-        "Invalid or past Gregorian date"
+        "selects",
+        "Owned list identifier",
+        "System"
+      ],
+      [
+        "User",
+        "enters",
+        "Title, priority and impossible calendar date",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Deadline error"
+        "displays",
+        "Date format message; no task created",
+        "User"
       ]
     ]
   },
@@ -381,13 +480,52 @@
     "steps": [
       [
         "User",
-        "provides",
-        "Deadline before today"
+        "selects",
+        "Owned list identifier",
+        "System"
+      ],
+      [
+        "User",
+        "enters",
+        "Title, priority and deadline before today",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Past-deadline error"
+        "displays",
+        "Past-deadline message; no task created",
+        "User"
+      ]
+    ]
+  },
+  {
+    "id": "07e",
+    "title": "Add task without deadline",
+    "role": "User",
+    "steps": [
+      [
+        "User",
+        "selects",
+        "Owned list identifier",
+        "System"
+      ],
+      [
+        "User",
+        "enters",
+        "Title and priority; deadline omitted",
+        "System"
+      ],
+      [
+        "System",
+        "creates",
+        "Pending task without deadline",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "New task identifier",
+        "User"
       ]
     ]
   },
@@ -399,19 +537,23 @@
       [
         "User",
         "selects",
-        "Owned list"
+        "Owned list identifier",
+        "System"
+      ],
+      [
+        "System",
+        "collects",
+        "Tasks from the selected list",
+        null
       ],
       [
         "System",
         "displays",
-        "Task details including no deadline"
-      ],
-      [
-        "User",
-        "views",
-        "Task details"
+        "Task identifiers, titles, priorities, deadlines and statuses",
+        "User"
       ]
-    ]
+    ],
+    "annotation": "A missing deadline is displayed as “No deadline”."
   },
   {
     "id": "08a",
@@ -421,12 +563,14 @@
       [
         "User",
         "selects",
-        "Empty owned list"
+        "Empty owned list identifier",
+        "System"
       ],
       [
         "System",
         "displays",
-        "Empty list message"
+        "Empty list message",
+        "User"
       ]
     ]
   },
@@ -438,22 +582,26 @@
       [
         "User",
         "selects",
-        "Pending task"
+        "Pending task identifier",
+        "System"
       ],
       [
         "User",
-        "provides",
-        "New title, priority, date"
+        "enters",
+        "New title, priority and deadline",
+        "System"
       ],
       [
         "System",
         "replaces",
-        "Updated task; same ID"
+        "Edited task with unchanged identifier",
+        null
       ],
       [
         "System",
-        "announces",
-        "Edit success"
+        "displays",
+        "Task edit confirmation",
+        "User"
       ]
     ]
   },
@@ -465,17 +613,26 @@
       [
         "User",
         "selects",
-        "Pending task"
+        "Pending task identifier",
+        "System"
       ],
       [
         "User",
-        "chooses",
-        "No deadline"
+        "enters",
+        "Valid title and priority; deadline omitted",
+        "System"
       ],
       [
         "System",
         "replaces",
-        "Task without deadline"
+        "Task without deadline; same identifier",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "Task edit confirmation",
+        "User"
       ]
     ]
   },
@@ -487,12 +644,14 @@
       [
         "User",
         "selects",
-        "Completed task"
+        "Completed task identifier",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Completed-task edit error"
+        "displays",
+        "Completed task cannot be edited; task retained",
+        "User"
       ]
     ]
   },
@@ -503,13 +662,21 @@
     "steps": [
       [
         "User",
-        "provides",
-        "At least one invalid new value"
+        "selects",
+        "Pending task identifier",
+        "System"
+      ],
+      [
+        "User",
+        "enters",
+        "New values including an invalid value",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Validation error; original task preserved"
+        "displays",
+        "Validation message; original task retained",
+        "User"
       ]
     ]
   },
@@ -521,19 +688,29 @@
       [
         "User",
         "selects",
-        "Pending task"
+        "Pending task identifier",
+        "System"
       ],
       [
         "User",
         "chooses",
-        "Done status"
+        "Done status",
+        "System"
       ],
       [
         "System",
         "updates",
-        "Task status and pending count"
+        "Task status to done",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "Status change confirmation",
+        "User"
       ]
-    ]
+    ],
+    "annotation": "The next list summary reflects the changed pending count."
   },
   {
     "id": "10a",
@@ -543,19 +720,29 @@
       [
         "User",
         "selects",
-        "Done task"
+        "Done task identifier",
+        "System"
       ],
       [
         "User",
         "chooses",
-        "Pending status"
+        "Pending status",
+        "System"
       ],
       [
         "System",
         "updates",
-        "Task status and pending count"
+        "Task status to pending",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "Status change confirmation",
+        "User"
       ]
-    ]
+    ],
+    "annotation": "The next list summary reflects the changed pending count."
   },
   {
     "id": "10b",
@@ -564,13 +751,21 @@
     "steps": [
       [
         "User",
+        "selects",
+        "Owned task identifier",
+        "System"
+      ],
+      [
+        "User",
         "chooses",
-        "Current task status"
+        "Status already held by the task",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Already in requested status"
+        "displays",
+        "Status already set; task retained",
+        "User"
       ]
     ]
   },
@@ -581,13 +776,21 @@
     "steps": [
       [
         "User",
+        "selects",
+        "Owned task identifier",
+        "System"
+      ],
+      [
+        "User",
         "chooses",
-        "Invalid status"
+        "Invalid status",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Status error; data unchanged"
+        "displays",
+        "Invalid status; task retained",
+        "User"
       ]
     ]
   },
@@ -599,22 +802,32 @@
       [
         "User",
         "selects",
-        "Owned task (either status)"
+        "Owned task identifier (either status)",
+        "System"
       ],
       [
         "System",
-        "presents",
-        "Deletion confirmation"
+        "displays",
+        "Deletion confirmation prompt",
+        "User"
       ],
       [
         "User",
         "confirms",
-        "Deletion decision"
+        "Deletion decision",
+        "System"
       ],
       [
         "System",
         "removes",
-        "Task"
+        "Task",
+        null
+      ],
+      [
+        "System",
+        "displays",
+        "Task deletion confirmation",
+        "User"
       ]
     ]
   },
@@ -626,22 +839,26 @@
       [
         "User",
         "selects",
-        "Owned task"
+        "Owned task identifier",
+        "System"
       ],
       [
         "System",
-        "presents",
-        "Deletion confirmation"
+        "displays",
+        "Deletion confirmation prompt",
+        "User"
       ],
       [
         "User",
         "declines",
-        "Deletion decision"
+        "Deletion decision",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Cancellation; task retained"
+        "displays",
+        "Cancellation; task retained",
+        "User"
       ]
     ]
   },
@@ -653,17 +870,26 @@
       [
         "User",
         "selects",
-        "Owned task"
-      ],
-      [
-        "User",
-        "provides",
-        "Invalid confirmation"
+        "Owned task identifier",
+        "System"
       ],
       [
         "System",
-        "announces",
-        "Confirmation error; task retained"
+        "displays",
+        "Deletion confirmation prompt",
+        "User"
+      ],
+      [
+        "User",
+        "enters",
+        "Invalid confirmation choice",
+        "System"
+      ],
+      [
+        "System",
+        "displays",
+        "Invalid confirmation; task retained",
+        "User"
       ]
     ]
   },
@@ -673,24 +899,28 @@
     "role": "User",
     "steps": [
       [
+        "User",
+        "opens",
+        "Overdue tasks option",
+        "System"
+      ],
+      [
         "System",
         "collects",
-        "Own pending tasks due before today"
+        "Own pending tasks due before today",
+        null
       ],
       [
         "System",
         "orders",
-        "Tasks by deadline, then ID"
+        "Tasks by deadline, then identifier",
+        null
       ],
       [
         "System",
         "displays",
-        "Overdue tasks with list names"
-      ],
-      [
-        "User",
-        "views",
-        "Overdue tasks"
+        "Overdue tasks with list names",
+        "User"
       ]
     ]
   },
@@ -700,14 +930,16 @@
     "role": "User",
     "steps": [
       [
-        "System",
-        "displays",
-        "No overdue tasks message"
+        "User",
+        "opens",
+        "Overdue tasks option",
+        "System"
       ],
       [
-        "User",
-        "views",
-        "Empty result"
+        "System",
+        "displays",
+        "No overdue tasks message",
+        "User"
       ]
     ]
   }

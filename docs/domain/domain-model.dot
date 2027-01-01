@@ -1,23 +1,23 @@
 digraph Domain {
 graph [rankdir=TB, bgcolor="white", nodesep=.35, ranksep=.55];
 node [shape=record, fontname="DejaVu Sans", fontsize=11, color="#34516a", style=filled, fillcolor="#f5f8fc"];
-edge [fontname="DejaVu Sans",fontsize=10,color="#334155"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#334155",labeldistance=1.45,labelangle=28];
 User [label="{«entity» User|- id : long\l- username : Username\l- passwordHash : PasswordHash\l|+ id() : long\l+ username() : Username\l+ passwordHash() : PasswordHash\l}"];
 List [label="{«entity» TodoList|- id : long\l- ownerId : long\l- name : ListName\l|+ id() : long\l+ ownerId() : long\l+ name() : ListName\l}"];
-Task [label="{«entity» Task|- id : long\l- listId : long\l- title : TaskTitle\l- priority : Priority\l- dueDate : Optional(DueDate)\l- status : TaskStatus\l|+ id() : long\l+ listId() : long\l+ title() : TaskTitle\l+ priority() : Priority\l+ dueDate() : Optional(DueDate)\l+ status() : TaskStatus\l+ edit(title : TaskTitle, priority : Priority,\l   dueDate : Optional(DueDate)) : Task\l+ changeStatus(status : TaskStatus) : Task\l+ isOverdue(today : LocalDate) : boolean\l}"];
+Task [label="{«entity» Task|- id : long\l- listId : long\l- title : TaskTitle\l- priority : Priority\l- dueDate : Optional\<DueDate\> [0..1]\l- status : TaskStatus\l|+ id() : long\l+ listId() : long\l+ title() : TaskTitle\l+ priority() : Priority\l+ dueDate() : Optional\<DueDate\>\l+ status() : TaskStatus\l+ edit(title : TaskTitle, priority : Priority,\l   dueDate : Optional\<DueDate\>) : Task\l+ changeStatus(status : TaskStatus) : Task\l+ isOverdue(today : LocalDate) : boolean\l}"];
 Username [label="{«value object» Username|- value : String\l|+ value() : String\l}"];
 PasswordHash [label="{«value object» PasswordHash|- encoded : String\l|+ encoded() : String\l}"];
 ListName [label="{«value object» ListName|- value : String\l|+ value() : String\l}"];
 TaskTitle [label="{«value object» TaskTitle|- value : String\l|+ value() : String\l}"];
-DueDate [label="{«value object» DueDate|- value : LocalDate\l|+ validate(today : LocalDate) : void\l}"];
+DueDate [label="{«value object» DueDate|- value : LocalDate\l|+ value() : LocalDate\l+ validate(today : LocalDate) : void\l}"];
 Priority [label="{«enumeration» Priority|LOW\lMEDIUM\lHIGH\l}"];
 Status [label="{«enumeration» TaskStatus|PENDING\lDONE\l}"];
 User -> List [dir=none,taillabel="1",headlabel="0..*",label="owns"];
 List -> Task [dir=none,taillabel="1",headlabel="0..*",label="contains"];
-User -> Username [dir=both,arrowtail=diamond,arrowhead=none,headlabel="1"];
-User -> PasswordHash [dir=both,arrowtail=diamond,arrowhead=none,headlabel="1"];
-List -> ListName [dir=both,arrowtail=diamond,arrowhead=none,headlabel="1"];
-Task -> TaskTitle [dir=both,arrowtail=diamond,arrowhead=none,headlabel="1"];
-Task -> DueDate [dir=both,arrowtail=diamond,arrowhead=none,headlabel="0..1"];
-Task -> Priority [dir=none,headlabel="1"]; Task -> Status [dir=none,headlabel="1"];
+User -> Username [style=dashed,arrowhead=vee];
+User -> PasswordHash [style=dashed,arrowhead=vee];
+List -> ListName [style=dashed,arrowhead=vee];
+Task -> TaskTitle [style=dashed,arrowhead=vee];
+Task -> DueDate [style=dashed,arrowhead=vee];
+Task -> Priority [style=dashed,arrowhead=vee]; Task -> Status [style=dashed,arrowhead=vee];
 }

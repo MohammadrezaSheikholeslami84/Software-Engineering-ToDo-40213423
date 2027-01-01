@@ -1,0 +1,13 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", nodesep=.35, ranksep=.48, splines=polyline];
+node [shape=record,fontname="DejaVu Sans",fontsize=11,color="#334155",style=filled,fillcolor="#f4f8fc"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#334155",arrowsize=.8];
+subgraph cluster_user {
+label="User access";fontname="DejaVu Sans";fontsize=13;color="#a4b7c8";style=rounded; margin=15;
+Auth [label="{AuthService|- users : UserRepository\l}"];
+U [label="{«interface» UserRepository| |+ findByUsername(username : Username) : Optional\<User\>\l+ insert(username : Username, hash : PasswordHash) : User\l}"];
+MU [label="{InMemoryUserRepository|- users : Map\<Long, User\>\l- nextId : long\l|+ findByUsername(username : Username) : Optional\<User\>\l+ insert(username : Username, hash : PasswordHash) : User\l}"];
+Auth -> U [arrowhead=vee,headlabel="1"]; U -> MU [dir=back,arrowtail=empty,style=dashed];
+}
+
+}
