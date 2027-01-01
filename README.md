@@ -1,1 +1,3 @@
-# Software-Engineering-ToDo-40213423
+# ToDo List — Practical Midterm
+
+Java command-line application with in-memory storage.
