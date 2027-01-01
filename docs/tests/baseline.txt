@@ -1,0 +1,88 @@
+PASS US01 blank username
+PASS US01 blank password
+PASS US01 seven characters
+PASS US01 register trimmed username
+PASS US01 registration leaves guest
+PASS US01 duplicate normalized
+PASS US01 exact eight characters
+PASS US01 hash is salted, not plaintext
+PASS US02 unknown user
+PASS US02 wrong password
+PASS US02 failures remain guest
+PASS US02 valid credentials
+PASS US05 no lists
+PASS US04 whitespace
+PASS US04 41 code points
+PASS US04 boundaries and trimmed names
+PASS US04 duplicate within owner
+PASS US05 empty count zero
+PASS US08 empty list
+PASS US06 delete empty
+PASS US06 nonexistent
+PASS US07 blank title
+PASS US07 81 code points
+PASS US07 invalid priority
+PASS US07 past deadline
+PASS US07 missing list
+PASS US07 IDs globally unique, duplicate titles allowed
+PASS US07 title trimmed, pending and all fields
+PASS US07 title boundary and optional deadline
+PASS US05 pending count
+PASS US06 nonempty list
+PASS US08 missing list
+PASS US08 list only contains own tasks
+PASS US09 edit all fields
+PASS US09 remove deadline
+PASS US09 invalid date atomic
+PASS US09 invalid priority atomic
+PASS US09 invalid title atomic
+PASS US09 exact fields unchanged after rejected edits
+PASS US10 complete and refresh pending count
+PASS US10 duplicate done
+PASS US09 completed edit
+PASS US09 completed task unchanged
+PASS US10 reopen and refresh count
+PASS US10 duplicate pending
+PASS US10 invalid status
+PASS US12 no overdue today
+PASS US12 earlier due date then ascending ID
+PASS US12 list names
+PASS US12 excludes today, undated and done
+PASS US11 cancel deletion
+PASS US03 logout closes session
+PASS US03 guest US04
+PASS US03 guest US05
+PASS US03 guest US06
+PASS US03 guest US07
+PASS US03 guest US08
+PASS US03 guest US09
+PASS US03 guest US10
+PASS US03 guest US11
+PASS US03 guest US12
+PASS US05 isolation
+PASS US04 same list name different owner
+PASS US06 foreign list
+PASS US07 foreign list
+PASS US08 foreign list
+PASS US09 foreign task
+PASS US10 foreign task
+PASS US11 foreign task
+PASS US09 missing task
+PASS US10 missing task
+PASS US11 missing task
+PASS US12 foreign overdue excluded
+PASS US11 delete pending
+PASS US03 data retained and foreign attempts unchanged
+PASS US11 delete completed
+PASS US06 completed still blocks deletion
+PASS US06 after last task removed
+PASS US11 remove and update count
+PASS CLI login error and success
+PASS CLI empty messages and zero count
+PASS CLI invalid Gregorian date/priority
+PASS CLI item details and cancellation
+PASS CLI completed list deletion blocked
+PASS CLI actual deletion and logout guard
+PASS CLI empty overdue message
+PASS Data reset only on new process/context
+TOTAL PASS: 87
